@@ -166,6 +166,21 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/pricing" className="hover:text-brand-text transition-colors">
+                  Pricing & Engagements
+                </Link>
+              </li>
+              <li>
+                <Link href="/process" className="hover:text-brand-text transition-colors">
+                  Delivery Process
+                </Link>
+              </li>
+              <li>
+                <Link href="/faq" className="hover:text-brand-text transition-colors">
+                  Frequently Asked Questions
+                </Link>
+              </li>
+              <li>
                 <Link href="/insights" className="hover:text-brand-text transition-colors">
                   Engineering Insights
                 </Link>

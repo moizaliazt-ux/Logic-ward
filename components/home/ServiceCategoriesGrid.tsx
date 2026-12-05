@@ -58,7 +58,7 @@ export function ServiceCategoriesGrid() {
               Comprehensive Technology Capabilities
             </h2>
             <p className="text-sm sm:text-base text-brand-secondary leading-relaxed">
-              Explore services across 7 digital engineering disciplines, from software and web development to SEO and office IT.
+              Explore services across 14 capability disciplines, from software and infrastructure to growth, security, and creative delivery.
             </p>
           </div>
 

@@ -14,12 +14,19 @@ import {
   PenTool,
   Filter,
   X,
+  Cloud,
+  Shield,
+  Headphones,
+  Cctv,
+  Megaphone,
+  SearchCheck,
 } from "lucide-react";
 import { serviceCategories } from "@/lib/data/services";
 
 export function ServiceDirectory() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const [selectedSubcategory, setSelectedSubcategory] = useState<string>("all");
 
   const categories = useMemo(() => {
     return [
@@ -27,6 +34,14 @@ export function ServiceDirectory() {
       ...serviceCategories.map((c) => ({ id: c.id, title: c.title })),
     ];
   }, []);
+
+  const subcategories = useMemo(() => {
+    const available = serviceCategories
+      .filter((category) => selectedCategory === "all" || category.id === selectedCategory)
+      .flatMap((category) => category.services.map((service) => service.subcategory))
+      .filter((subcategory): subcategory is string => Boolean(subcategory));
+    return Array.from(new Set(available)).sort();
+  }, [selectedCategory]);
 
   const filteredCategories = useMemo(() => {
     return serviceCategories
@@ -38,6 +53,9 @@ export function ServiceDirectory() {
       })
       .map((cat) => {
         const filteredServices = cat.services.filter((s) => {
+          if (selectedSubcategory !== "all" && s.subcategory !== selectedSubcategory) {
+            return false;
+          }
           const query = searchTerm.trim().toLowerCase();
           if (!query) return true;
           const categoryMatches =
@@ -55,7 +73,7 @@ export function ServiceDirectory() {
         };
       })
       .filter((cat) => cat.filteredServices.length > 0);
-  }, [selectedCategory, searchTerm]);
+  }, [selectedCategory, selectedSubcategory, searchTerm]);
 
   const totalMatchingServices = useMemo(() => {
     return filteredCategories.reduce(
@@ -68,6 +86,8 @@ export function ServiceDirectory() {
     switch (id) {
       case "software-systems":
         return <Code2 className="w-5 h-5 text-brand-accent" />;
+      case "custom-software":
+        return <Code2 className="w-5 h-5 text-brand-accent" />;
       case "ai-automation":
         return <Bot className="w-5 h-5 text-brand-accent" />;
       case "web-ecommerce":
@@ -79,6 +99,20 @@ export function ServiceDirectory() {
       case "it-infrastructure":
         return <Server className="w-5 h-5 text-brand-accent" />;
       case "content-creative":
+        return <PenTool className="w-5 h-5 text-brand-accent" />;
+      case "cloud-servers-devops":
+        return <Cloud className="w-5 h-5 text-brand-accent" />;
+      case "cybersecurity":
+        return <Shield className="w-5 h-5 text-brand-accent" />;
+      case "managed-it-hardware":
+        return <Headphones className="w-5 h-5 text-brand-accent" />;
+      case "cctv-voip":
+        return <Cctv className="w-5 h-5 text-brand-accent" />;
+      case "paid-advertising":
+        return <Megaphone className="w-5 h-5 text-brand-accent" />;
+      case "seo-aeo-geo":
+        return <SearchCheck className="w-5 h-5 text-brand-accent" />;
+      case "creative-branding":
         return <PenTool className="w-5 h-5 text-brand-accent" />;
       default:
         return <Code2 className="w-5 h-5 text-brand-accent" />;
@@ -133,7 +167,10 @@ export function ServiceDirectory() {
             return (
               <button
                 key={cat.id}
-                onClick={() => setSelectedCategory(cat.id)}
+                onClick={() => {
+                  setSelectedCategory(cat.id);
+                  setSelectedSubcategory("all");
+                }}
                 aria-pressed={isActive}
                 className={`min-h-11 px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all border ${
                   isActive
@@ -146,6 +183,24 @@ export function ServiceDirectory() {
             );
           })}
         </div>
+        {subcategories.length > 0 && (
+          <div className="flex items-center gap-3 border-t border-brand-border pt-4">
+            <label htmlFor="service-subcategory" className="text-xs font-semibold uppercase tracking-wider text-brand-muted">
+              Subcategory
+            </label>
+            <select
+              id="service-subcategory"
+              value={selectedSubcategory}
+              onChange={(event) => setSelectedSubcategory(event.target.value)}
+              className="min-h-11 max-w-full rounded-lg border border-brand-border bg-brand-surface px-3 py-2 text-xs text-brand-text focus:border-brand-accent focus:outline-none"
+            >
+              <option value="all">All subcategories</option>
+              {subcategories.map((subcategory) => (
+                <option key={subcategory} value={subcategory}>{subcategory}</option>
+              ))}
+            </select>
+          </div>
+        )}
       </div>
 
       {/* Services Listing by Category */}
@@ -161,6 +216,7 @@ export function ServiceDirectory() {
             onClick={() => {
               setSearchTerm("");
               setSelectedCategory("all");
+              setSelectedSubcategory("all");
             }}
             className="min-h-11 px-4 py-2 rounded-lg text-xs font-semibold text-brand-background bg-brand-accent hover:bg-brand-accent-hover transition-colors"
           >
@@ -188,10 +244,10 @@ export function ServiceDirectory() {
                 </div>
 
                 <Link
-                  href={`/services/${cat.featuredSlug}`}
+                  href={`/services/category/${cat.slug}`}
                   className="text-xs font-semibold text-brand-accent hover:text-brand-accent inline-flex items-center gap-1 group flex-shrink-0"
                 >
-                  <span>Featured service</span>
+                  <span>Browse {cat.title}</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>

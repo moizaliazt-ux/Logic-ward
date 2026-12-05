@@ -7,7 +7,7 @@ import { Sparkles } from "lucide-react";
 export const metadata: Metadata = {
   title: "Services Directory — Software & Engineering Capabilities",
   description:
-    "Explore our complete service portfolio across 7 disciplines: Custom Software & ERP, AI Automation, Web & E-Commerce, Mobile Apps, Growth & SEO, IT Infrastructure, and Content.",
+    "Explore our complete service portfolio across software, infrastructure, cloud, cybersecurity, managed IT, communications, marketing, SEO, and creative disciplines.",
 };
 
 export default function ServicesPage() {
@@ -25,7 +25,7 @@ export default function ServicesPage() {
               Services & Engineering Capabilities
             </h1>
             <p className="text-base sm:text-lg text-brand-muted leading-relaxed">
-              Explore service topics across seven disciplines. Deliverables, documentation, ownership, review cadence, and commercial terms are confirmed for each engagement in writing.
+              Explore service topics across software, infrastructure, cloud, security, communications, growth, and creative disciplines. Deliverables, documentation, ownership, review cadence, and commercial terms are confirmed for each engagement in writing.
             </p>
           </div>
         </div>

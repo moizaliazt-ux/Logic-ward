@@ -3,6 +3,7 @@ import { siteConfig } from "@/lib/site-config";
 import {
   getAllServiceSlugs,
   getServiceBySlug,
+  serviceCategories,
 } from "@/lib/data/services";
 import { solutionsData } from "@/lib/data/solutions";
 import { portfolioProjects } from "@/lib/data/portfolio";
@@ -63,6 +64,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/pricing`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/process`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/faq`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${baseUrl}/privacy`,
       lastModified: new Date(),
       changeFrequency: "yearly",
@@ -91,6 +110,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.85,
     }));
+
+  const serviceCategoryRoutes: MetadataRoute.Sitemap = serviceCategories.map((category) => ({
+    url: `${baseUrl}/services/category/${category.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "weekly",
+    priority: 0.82,
+  }));
 
   // Solution detail pages
   const solutionRoutes: MetadataRoute.Sitemap = solutionsData.map((solution) => ({
@@ -126,6 +152,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const routes = [
     ...staticRoutes,
+    ...serviceCategoryRoutes,
     ...serviceRoutes,
     ...solutionRoutes,
     ...industryRoutes,

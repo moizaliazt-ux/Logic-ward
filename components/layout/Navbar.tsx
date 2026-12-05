@@ -16,6 +16,12 @@ import {
   Server,
   PenTool,
   PhoneCall,
+  Cloud,
+  Shield,
+  Headphones,
+  Cctv,
+  Megaphone,
+  SearchCheck,
 } from "lucide-react";
 import { getWhatsAppUrl, siteConfig } from "@/lib/site-config";
 import { serviceCategories } from "@/lib/data/services";
@@ -72,6 +78,20 @@ export function Navbar() {
       case "it-infrastructure":
         return <Server className="w-4 h-4 text-brand-accent" />;
       case "content-creative":
+        return <PenTool className="w-4 h-4 text-brand-accent" />;
+      case "cloud-servers-devops":
+        return <Cloud className="w-4 h-4 text-brand-accent" />;
+      case "cybersecurity":
+        return <Shield className="w-4 h-4 text-brand-accent" />;
+      case "managed-it-hardware":
+        return <Headphones className="w-4 h-4 text-brand-accent" />;
+      case "cctv-voip":
+        return <Cctv className="w-4 h-4 text-brand-accent" />;
+      case "paid-advertising":
+        return <Megaphone className="w-4 h-4 text-brand-accent" />;
+      case "seo-aeo-geo":
+        return <SearchCheck className="w-4 h-4 text-brand-accent" />;
+      case "creative-branding":
         return <PenTool className="w-4 h-4 text-brand-accent" />;
       default:
         return <Code2 className="w-4 h-4 text-brand-accent" />;
@@ -159,11 +179,11 @@ export function Navbar() {
                       </Link>
                     </div>
 
-                    <div className="grid grid-cols-3 gap-5">
-                      {serviceCategories.slice(0, 6).map((cat) => (
+                    <div className="grid grid-cols-3 gap-5 max-h-[420px] overflow-y-auto pr-1">
+                      {serviceCategories.map((cat) => (
                         <div key={cat.id} className="space-y-1.5">
                           <Link
-                            href={`/services/${cat.featuredSlug}`}
+                            href={`/services/category/${cat.slug}`}
                             className="flex items-center gap-2 text-xs font-bold text-brand-text hover:text-brand-accent transition-colors group"
                           >
                             <span className="p-1 rounded bg-brand-surface border border-brand-border">
@@ -386,6 +406,24 @@ export function Navbar() {
                       Engineering Leadership
                     </Link>
                     <Link
+                      href="/process"
+                      className="px-3 py-1.5 rounded-lg text-xs text-brand-secondary hover:text-brand-text hover:bg-brand-elevated transition-colors block"
+                    >
+                      Our Process
+                    </Link>
+                    <Link
+                      href="/pricing"
+                      className="px-3 py-1.5 rounded-lg text-xs text-brand-secondary hover:text-brand-text hover:bg-brand-elevated transition-colors block"
+                    >
+                      Pricing & Engagements
+                    </Link>
+                    <Link
+                      href="/faq"
+                      className="px-3 py-1.5 rounded-lg text-xs text-brand-secondary hover:text-brand-text hover:bg-brand-elevated transition-colors block"
+                    >
+                      Frequently Asked Questions
+                    </Link>
+                    <Link
                       href="/contact"
                       className="px-3 py-1.5 rounded-lg text-xs text-brand-secondary hover:text-brand-text hover:bg-brand-elevated transition-colors block"
                     >
@@ -502,7 +540,7 @@ export function Navbar() {
                   {serviceCategories.map((cat) => (
                     <Link
                       key={cat.id}
-                      href={`/services/${cat.featuredSlug}`}
+                      href={`/services/category/${cat.slug}`}
                       className="block py-1.5 hover:text-brand-text"
                     >
                       {cat.title}
@@ -599,6 +637,27 @@ export function Navbar() {
               }`}
             >
               Company & Delivery Model
+            </Link>
+
+            <Link
+              href="/process"
+              className={`block px-3 py-2 rounded-lg ${pathname === "/process" ? "bg-brand-elevated text-brand-text font-semibold" : "text-brand-secondary"}`}
+            >
+              Our Process
+            </Link>
+
+            <Link
+              href="/pricing"
+              className={`block px-3 py-2 rounded-lg ${pathname === "/pricing" ? "bg-brand-elevated text-brand-text font-semibold" : "text-brand-secondary"}`}
+            >
+              Pricing & Engagements
+            </Link>
+
+            <Link
+              href="/faq"
+              className={`block px-3 py-2 rounded-lg ${pathname === "/faq" ? "bg-brand-elevated text-brand-text font-semibold" : "text-brand-secondary"}`}
+            >
+              Frequently Asked Questions
             </Link>
 
             <Link

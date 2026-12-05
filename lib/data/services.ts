@@ -1,3 +1,8 @@
+import {
+  existingServiceAdditions,
+  serviceExpansionCategories,
+} from "./service-expansion";
+
 export interface ServiceItem {
   id: string;
   slug: string;
@@ -32,7 +37,20 @@ export type ServiceCategoryKey =
   | "software-systems"
   | "ai-automation"
   | "it-infrastructure"
-  | "content-creative";
+  | "cloud-servers-devops"
+  | "cybersecurity"
+  | "managed-it-hardware"
+  | "cctv-voip"
+  | "paid-advertising"
+  | "seo-aeo-geo"
+  | "creative-branding"
+  | "content-creative"
+  | "social-media"
+  | "content-writing-publishing"
+  | "graphic-video-branding"
+  | "ecommerce-marketplaces"
+  | "data-analytics-bi"
+  | "consulting-training";
 
 export interface ServiceCategory {
   id: ServiceCategoryKey;
@@ -47,10 +65,11 @@ export interface ServiceCategory {
     title: string;
     slug: string;
     description: string;
+    subcategory?: string;
   }[];
 }
 
-export const serviceCategories: ServiceCategory[] = [
+const existingServiceCategories: ServiceCategory[] = [
   {
     id: "software-systems",
     slug: "software-business-management-systems",
@@ -159,7 +178,7 @@ export const serviceCategories: ServiceCategory[] = [
     shortSummary: "Enterprise network setup, office IT infrastructure, firewall configuration, troubleshooting, and cybersecurity fundamentals.",
     description: "Reliable physical and cloud infrastructure keeps your company operating without costly downtime. We plan, implement, and maintain secure business networks and computing environments.",
     badge: "Infrastructure",
-    serviceCount: 9,
+    serviceCount: 20,
     featuredSlug: "it-infrastructure-networking",
     services: [
       { title: "IT Consulting & Technical Support", slug: "it-infrastructure-networking", description: "Strategic technology planning, hardware procurement advisory, and on-call troubleshooting." },
@@ -171,6 +190,17 @@ export const serviceCategories: ServiceCategory[] = [
       { title: "System Installation & Maintenance", slug: "system-installation-maintenance", description: "Windows Server / Linux server installs, routine patching, and performance monitoring." },
       { title: "Network Monitoring & Documentation", slug: "network-monitoring-documentation", description: "Topology diagrams, IP assignment registries, uptime monitoring, and SLA tracking." },
       { title: "Cybersecurity & Backup Planning", slug: "cybersecurity-backup-planning", description: "Automated cloud backup routines, endpoint antivirus protection, and disaster recovery plans." },
+      { title: "Network Design & Deployment", slug: "network-design-deployment", description: "Structured network planning, rack and cabling design, switch deployment, and documentation." },
+      { title: "Cisco Networking", slug: "cisco-networking", description: "Cisco device configuration, switching, routing, policies, and operational administration." },
+      { title: "MikroTik Configuration", slug: "mikrotik-configuration", description: "MikroTik router setup, interfaces, routing, firewall rules, VPN, and monitoring." },
+      { title: "LAN/WAN Setup", slug: "lan-wan-setup", description: "Local and wide-area network addressing, routing, connectivity, and failover planning." },
+      { title: "VLAN Configuration", slug: "vlan-configuration", description: "Network segmentation, tagged interfaces, inter-VLAN routing, and access boundaries." },
+      { title: "VPN Configuration", slug: "vpn-configuration", description: "Site-to-site and remote-access VPN configuration with controlled authentication." },
+      { title: "Dual-WAN Failover", slug: "dual-wan-failover", description: "Multi-provider Internet connectivity, failover policies, and connection health checks." },
+      { title: "Load Balancing", slug: "load-balancing", description: "Traffic distribution, health checks, availability controls, and failover configuration." },
+      { title: "Wireless Network Deployment", slug: "wireless-network-deployment", description: "Survey-led wireless design, controller or cloud management, coverage, and roaming." },
+      { title: "Firewall Configuration", slug: "firewall-configuration", description: "Firewall objects, zones, rule bases, NAT, filtering, logging, and policy review." },
+      { title: "Network Troubleshooting", slug: "network-troubleshooting", description: "Structured diagnosis of connectivity, routing, DNS, wireless, switching, and link issues." },
     ],
   },
   {
@@ -192,7 +222,305 @@ export const serviceCategories: ServiceCategory[] = [
       { title: "Content Strategy & Editorial Optimization", slug: "content-strategy-optimization", description: "Keyword clustering, content calendar planning, and ongoing search optimization audits." },
     ],
   },
+  {
+    id: "cloud-servers-devops",
+    slug: "cloud-servers-devops",
+    title: "Cloud, Servers & DevOps",
+    shortSummary: "Server administration, cloud infrastructure, migration planning, monitoring, backup, and CI/CD operations.",
+    description: "Plan and operate reliable Windows and Linux environments with defined access controls, monitoring, recovery processes, and deployment automation.",
+    badge: "Cloud & Operations",
+    serviceCount: 14,
+    featuredSlug: "cloud-infrastructure",
+    services: [
+      { title: "Windows Server Administration", slug: "windows-server-administration", description: "Windows server setup, patching, role configuration, monitoring, and operational administration." },
+      { title: "Linux Server Administration", slug: "linux-server-administration", description: "Linux provisioning, package management, access control, services, and system maintenance." },
+      { title: "Active Directory", slug: "active-directory", description: "Directory design, domain services, users, groups, policies, and authentication administration." },
+      { title: "DNS & DHCP Management", slug: "dns-dhcp-management", description: "Internal and external DNS zones, address allocation, reservations, and service records." },
+      { title: "VPS Management", slug: "vps-management", description: "Virtual server provisioning, hardening, updates, monitoring, and application hosting support." },
+      { title: "Dedicated Server Management", slug: "dedicated-server-management", description: "Bare-metal server setup, storage, networking, patching, monitoring, and lifecycle operations." },
+      { title: "Cloud Infrastructure", slug: "cloud-infrastructure", description: "Cloud architecture planning and infrastructure configuration aligned with availability and cost requirements." },
+      { title: "AWS Services", slug: "aws-services", description: "AWS workload planning, service configuration, identity, networking, and operational support." },
+      { title: "Microsoft Azure Services", slug: "microsoft-azure-services", description: "Azure resource, identity, networking, monitoring, and workload configuration." },
+      { title: "Cloud Migration", slug: "cloud-migration", description: "Migration planning for applications, identities, storage, and infrastructure dependencies." },
+      { title: "Server Monitoring", slug: "server-monitoring", description: "Health, availability, capacity, log, and alert monitoring for server environments." },
+      { title: "Backup & Disaster Recovery", slug: "backup-disaster-recovery", description: "Backup schedules, retention, restore testing, and recovery runbooks." },
+      { title: "CI/CD Setup", slug: "cicd-setup", description: "Build, test, security check, and deployment pipeline configuration." },
+      { title: "DevOps Infrastructure", slug: "devops-infrastructure", description: "Infrastructure automation, environment provisioning, observability, and delivery workflows." },
+    ],
+  },
+  {
+    id: "cybersecurity",
+    slug: "cybersecurity-data-protection",
+    title: "Cybersecurity & Data Protection",
+    shortSummary: "Security assessment, hardening, access control, endpoint protection, vulnerability management, and recovery planning.",
+    description: "Review risk across systems and networks, then implement proportionate safeguards and documented operational procedures.",
+    badge: "Security",
+    serviceCount: 10,
+    featuredSlug: "cybersecurity-assessment",
+    services: [
+      { title: "Cybersecurity Assessment", slug: "cybersecurity-assessment", description: "Risk review across systems, identities, networks, applications, and operational procedures." },
+      { title: "Network Security", slug: "network-security", description: "Network segmentation, traffic controls, secure remote access, and security monitoring." },
+      { title: "Firewall Security", slug: "firewall-security", description: "Firewall policy, rule reviews, secure administration, logging, and change control." },
+      { title: "Endpoint Protection", slug: "endpoint-protection", description: "Endpoint security configuration, malware protection, policy control, and incident readiness." },
+      { title: "Vulnerability Assessment", slug: "vulnerability-assessment", description: "Discovery and prioritization of exposed vulnerabilities using agreed scanning scopes." },
+      { title: "Security Hardening", slug: "security-hardening", description: "System baseline hardening for operating systems, applications, cloud resources, and network devices." },
+      { title: "Access Control", slug: "access-control", description: "Identity, role, least-privilege, MFA, and periodic access review planning." },
+      { title: "Data Protection", slug: "data-protection", description: "Data classification, encryption, retention, handling, and privacy controls." },
+      { title: "Backup Strategies", slug: "backup-strategies", description: "Backup scope, schedules, retention, isolation, and restore verification planning." },
+      { title: "Disaster Recovery Planning", slug: "disaster-recovery-planning", description: "Recovery objectives, dependencies, roles, communication, and documented restoration exercises." },
+    ],
+  },
+  {
+    id: "managed-it-hardware",
+    slug: "managed-it-hardware-support",
+    title: "Managed IT Support & Hardware",
+    shortSummary: "Managed IT, helpdesk, workstation support, hardware maintenance, deployment, and office technology operations.",
+    description: "Support day-to-day IT operations for staff and office systems through defined service scope, documented procedures, and proactive maintenance.",
+    badge: "Managed Support",
+    serviceCount: 10,
+    featuredSlug: "managed-it-services",
+    services: [
+      { title: "Managed IT Services", slug: "managed-it-services", description: "Ongoing operational support for endpoints, users, networks, systems, and maintenance activities." },
+      { title: "Remote IT Support", slug: "remote-it-support", description: "Remote diagnosis, troubleshooting, configuration, and support for authorized systems." },
+      { title: "IT Helpdesk", slug: "it-helpdesk", description: "Ticket intake, triage, escalation, status updates, and issue documentation." },
+      { title: "Desktop & Laptop Troubleshooting", slug: "desktop-laptop-troubleshooting", description: "Diagnosis and repair support for workstation hardware, operating systems, and installed applications." },
+      { title: "Hardware Upgrades", slug: "hardware-upgrades", description: "Assessment and installation of compatible memory, storage, peripherals, and workstation components." },
+      { title: "Hardware & Software Maintenance", slug: "hardware-software-maintenance", description: "Routine maintenance, updates, health checks, inventory, and lifecycle planning." },
+      { title: "Workstation Deployment", slug: "workstation-deployment", description: "Standardized workstation setup, operating system configuration, applications, and user onboarding." },
+      { title: "Printer & Scanner Configuration", slug: "printer-scanner-configuration", description: "Device installation, drivers, network discovery, scanning, and print queue support." },
+      { title: "IT Asset Management", slug: "it-asset-management", description: "Hardware and software inventory, ownership, lifecycle, warranty, and license tracking." },
+      { title: "Preventive Maintenance", slug: "preventive-maintenance", description: "Scheduled checks, updates, cleaning, backup verification, and performance review." },
+    ],
+  },
+  {
+    id: "cctv-voip",
+    slug: "cctv-voip-smart-office",
+    title: "CCTV, VoIP & Smart Office",
+    shortSummary: "CCTV, surveillance networking, access control, attendance systems, VoIP, IP PBX, and call routing.",
+    description: "Plan and integrate office physical security, attendance, voice communications, and shared infrastructure with documented configuration and access boundaries.",
+    badge: "Physical & Voice Systems",
+    serviceCount: 13,
+    featuredSlug: "cctv-installation",
+    services: [
+      { title: "CCTV Installation", slug: "cctv-installation", description: "Camera placement planning, installation, configuration, testing, and handover." },
+      { title: "IP Camera Configuration", slug: "ip-camera-configuration", description: "IP addressing, imaging, recording, retention, users, and network configuration." },
+      { title: "NVR/DVR Setup", slug: "nvr-dvr-setup", description: "Recorder setup, storage planning, camera discovery, playback, and alerts." },
+      { title: "Surveillance Networking", slug: "surveillance-networking", description: "Dedicated switching, segmentation, bandwidth, remote access, and recording network design." },
+      { title: "Access Control Systems", slug: "access-control-systems", description: "Door controller, credential, reader, scheduling, and audit configuration." },
+      { title: "Biometric Attendance", slug: "biometric-attendance", description: "Biometric enrollment, attendance rules, time synchronization, and reporting." },
+      { title: "Smart Office Infrastructure", slug: "smart-office-infrastructure", description: "Integrated cabling, networking, access, conferencing, and shared office systems." },
+      { title: "VoIP Phone Systems", slug: "voip-phone-systems", description: "Voice infrastructure planning and IP phone deployment for office communications." },
+      { title: "IP PBX Configuration", slug: "ip-pbx-configuration", description: "PBX extensions, trunks, permissions, voicemail, call queues, and system policies." },
+      { title: "SIP Trunk Integration", slug: "sip-trunk-integration", description: "SIP carrier integration, routing, authentication, codecs, and failover planning." },
+      { title: "IVR Configuration", slug: "ivr-configuration", description: "Voice menus, prompts, routing trees, schedules, and escalation options." },
+      { title: "Call Routing", slug: "call-routing", description: "Inbound and internal routing rules, queues, ring groups, and availability schedules." },
+      { title: "Contact Center Infrastructure", slug: "contact-center-infrastructure", description: "Agent, queue, reporting, recording, integration, and network planning for support teams." },
+    ],
+  },
+  {
+    id: "paid-advertising",
+    slug: "paid-advertising",
+    title: "Digital Marketing & Paid Advertising",
+    shortSummary: "Paid search, display, video, shopping, social advertising, retargeting, automation, and campaign analytics.",
+    description: "Plan and manage paid campaigns around explicit objectives, audience intent, tracking, creative testing, and transparent reporting.",
+    badge: "Paid Growth",
+    serviceCount: 18,
+    featuredSlug: "google-ads-management",
+    services: [
+      { title: "Google Search Ads", slug: "google-search-ads", description: "Search campaign structure, keywords, ads, conversion tracking, and search-term review." },
+      { title: "Google Display Ads", slug: "google-display-ads", description: "Audience and placement planning with display creative and campaign measurement." },
+      { title: "YouTube Ads", slug: "youtube-ads", description: "YouTube audience targeting, video format planning, ad sequencing, and reporting." },
+      { title: "Google Shopping Ads", slug: "google-shopping-ads", description: "Merchant feed setup, product campaigns, bidding review, and product-level reporting." },
+      { title: "Google Ads Management", slug: "google-ads-management", description: "Ongoing campaign management across selected Google Ads formats and objectives." },
+      { title: "Facebook Ads", slug: "facebook-ads", description: "Facebook campaign setup, audience strategy, creative testing, and budget monitoring." },
+      { title: "Instagram Ads", slug: "instagram-ads", description: "Instagram ad placements, creative formats, campaign objectives, and audience measurement." },
+      { title: "Meta Business Manager", slug: "meta-business-manager", description: "Business assets, permissions, accounts, pixels, catalogs, and campaign setup." },
+      { title: "Meta Pixel Integration", slug: "meta-pixel-integration", description: "Pixel or Conversions API setup, event validation, consent considerations, and diagnostics." },
+      { title: "Retargeting Campaigns", slug: "retargeting-campaigns", description: "Audience lists and remarketing sequences based on agreed website or customer actions." },
+      { title: "Social Media Marketing", slug: "social-media-marketing", description: "Channel planning, publishing, paid support, reporting, and community workflows." },
+      { title: "LinkedIn Marketing", slug: "linkedin-marketing", description: "LinkedIn audience, lead, and company-page marketing for professional and B2B objectives." },
+      { title: "TikTok Marketing", slug: "tiktok-marketing", description: "TikTok content and paid campaign planning aligned with audience and brand requirements." },
+      { title: "PPC Management", slug: "ppc-management", description: "Paid media planning, account structure, bids, ads, negative keywords, and reporting." },
+      { title: "Email Marketing", slug: "email-marketing", description: "List segmentation, campaign creation, deliverability, consent, and performance review." },
+      { title: "Marketing Automation", slug: "marketing-automation", description: "Lead capture, lifecycle journeys, triggers, CRM synchronization, and reporting." },
+      { title: "B2B Lead Generation", slug: "b2b-lead-generation", description: "B2B audience targeting, lead capture, qualification workflows, and attribution review." },
+      { title: "Campaign Analytics", slug: "campaign-analytics", description: "Campaign attribution, dashboard setup, source data review, and measurement documentation." },
+    ],
+  },
+  {
+    id: "seo-aeo-geo",
+    slug: "seo-aeo-geo-organic-growth",
+    title: "SEO, AEO, GEO & Organic Growth",
+    shortSummary: "Technical and organic search, AI answer visibility, local discovery, content architecture, and conversion optimization.",
+    description: "Improve website clarity and discoverability through crawlability, useful content, structured data, local signals, and measurable conversion paths.",
+    badge: "Organic Discovery",
+    serviceCount: 18,
+    featuredSlug: "technical-seo",
+    services: [
+      { title: "Technical SEO", slug: "technical-seo", description: "Crawlability, indexation, status codes, canonicalization, performance, and site architecture review." },
+      { title: "On-Page SEO", slug: "on-page-seo", description: "Search intent, page structure, headings, internal linking, metadata, and content refinement." },
+      { title: "Off-Page SEO", slug: "off-page-seo", description: "Link and authority assessment, outreach planning, brand mentions, and backlink quality review." },
+      { title: "Local SEO", slug: "local-seo-services", description: "Location targeting, business listings, local pages, reviews, and local search diagnostics." },
+      { title: "E-Commerce SEO", slug: "ecommerce-seo", description: "Product, category, faceted navigation, feed, and merchant search optimization." },
+      { title: "International SEO", slug: "international-seo", description: "Country targeting, language variants, hreflang, regional architecture, and content planning." },
+      { title: "Keyword Research", slug: "keyword-research", description: "Search demand, intent, topic, competitor, and priority research for content planning." },
+      { title: "SEO Audits", slug: "seo-audits", description: "Technical, content, links, local signals, and implementation findings with prioritization." },
+      { title: "Website Indexing", slug: "website-indexing", description: "Index coverage, sitemap, robots, canonicals, internal links, and discovery troubleshooting." },
+      { title: "Schema Markup", slug: "schema-markup", description: "Structured data planning and implementation for relevant entities and page types." },
+      { title: "AEO — Answer Engine Optimization", slug: "aeo-answer-engine-optimization", description: "Clear, cited, structured content for direct answers and AI-assisted discovery experiences." },
+      { title: "FAQ Optimization", slug: "faq-optimization", description: "Question research and concise FAQ content with relevant page structure and markup." },
+      { title: "GEO — Generative Engine Optimization", slug: "geo-generative-engine-optimization", description: "Content and entity work intended to improve presence in generative search experiences." },
+      { title: "AI Search Visibility Strategy", slug: "ai-search-visibility-strategy", description: "Discovery planning across traditional and AI-mediated search surfaces." },
+      { title: "Entity Optimization", slug: "entity-optimization", description: "Entity names, relationships, same-as references, authorship, and knowledge signals." },
+      { title: "Semantic Content Architecture", slug: "semantic-content-architecture", description: "Topical clusters, canonical pages, internal relationships, and structured information hierarchy." },
+      { title: "Content Marketing", slug: "content-marketing", description: "Editorial planning, useful content production, distribution, and content performance review." },
+      { title: "Conversion Rate Optimization", slug: "conversion-rate-optimization", description: "Journey analysis, usability findings, experiment planning, and conversion measurement." },
+    ],
+  },
+  {
+    id: "creative-branding",
+    slug: "creative-branding-content",
+    title: "Creative, Branding & Content",
+    shortSummary: "Brand identity, graphic and UI/UX design, creatives, video, motion, and conversion-focused copywriting.",
+    description: "Create consistent visual and written communication across websites, campaigns, social channels, and product experiences.",
+    badge: "Creative",
+    serviceCount: 12,
+    featuredSlug: "brand-identity",
+    services: [
+      { title: "Brand Identity", slug: "brand-identity", description: "Brand positioning, visual direction, identity foundations, and usage guidance." },
+      { title: "Logo Design", slug: "logo-design", description: "Logo concept exploration, refinement, export, and basic usage guidance." },
+      { title: "Graphic Design", slug: "graphic-design", description: "Marketing graphics, brochures, presentations, packaging, and campaign assets." },
+      { title: "UI/UX Design", slug: "ui-ux-design", description: "User flows, wireframes, interface design, prototypes, and usability refinements." },
+      { title: "Social Media Creatives", slug: "social-media-creatives", description: "Channel-ready static and motion creative systems for recurring publishing." },
+      { title: "Advertising Creatives", slug: "advertising-creatives", description: "Display and paid campaign concepts, formats, variations, and creative review." },
+      { title: "Video Editing", slug: "video-editing", description: "Footage editing, sequencing, sound, subtitles, and channel-specific exports." },
+      { title: "Motion Graphics", slug: "motion-graphics", description: "Animated titles, explainers, logos, transitions, and campaign graphics." },
+      { title: "Copywriting", slug: "copywriting", description: "Clear marketing copy for campaigns, landing pages, proposals, and digital channels." },
+      { title: "Website Content", slug: "website-content", description: "Page messaging, structure, calls to action, and consistent website editorial copy." },
+      { title: "Blog Writing", slug: "blog-writing", description: "Researched, readable articles with a defined audience, topic, and editorial purpose." },
+      { title: "Content Strategy", slug: "content-strategy", description: "Audience, topics, formats, editorial cadence, governance, and measurement planning." },
+    ],
+  },
 ];
+
+const mergeExistingCategories = (): ServiceCategory[] => {
+  const getSubcategory = (categoryId: ServiceCategoryKey, title: string): string => {
+    const value = title.toLowerCase();
+    if (categoryId === "paid-advertising" || categoryId === "digital-marketing") {
+      if (value.includes("google") || value.includes("ppc")) return "Google & Search Advertising";
+      if (value.includes("meta") || value.includes("facebook") || value.includes("instagram")) return "Meta Social Advertising";
+      if (value.includes("linkedin") || value.includes("tiktok") || value.includes("pinterest") || value.includes("snapchat")) return "Other Advertising Platforms";
+      if (value.includes("analytics") || value.includes("report")) return "Analytics & Reporting";
+      return "Marketing Strategy";
+    }
+    if (categoryId === "seo-aeo-geo") {
+      if (value.includes("aeo") || value.includes("answer")) return "Answer Engine Optimization";
+      if (value.includes("geo") || value.includes("generative") || value.includes("ai search")) return "Generative Engine Optimization";
+      if (value.includes("technical") || value.includes("index") || value.includes("crawl") || value.includes("schema")) return "Technical SEO";
+      if (value.includes("local") || value.includes("google business")) return "Local SEO";
+      return "Search Optimization";
+    }
+    if (categoryId === "social-media") {
+      if (value.includes("facebook") || value.includes("instagram") || value.includes("linkedin") || value.includes("tiktok") || value.includes("youtube") || value.includes("pinterest") || value.includes("x marketing") || value.includes("threads") || value.includes("snapchat")) return "Platform Marketing";
+      if (value.includes("advertising") || value.includes("lead")) return "Social Advertising";
+      if (value.includes("analytics") || value.includes("report") || value.includes("competitor")) return "Measurement";
+      if (value.includes("content") || value.includes("calendar") || value.includes("posting") || value.includes("schedule")) return "Content Operations";
+      if (value.includes("community") || value.includes("comment") || value.includes("message") || value.includes("engagement")) return "Community Management";
+      return "Management & Strategy";
+    }
+    if (categoryId === "content-writing-publishing") {
+      if (value.includes("publish") || value.includes("wordpress") || value.includes("editorial") || value.includes("blog") || value.includes("article")) return "Blog & Publishing";
+      if (value.includes("video") || value.includes("script")) return "Scripts";
+      if (value.includes("seo") || value.includes("website") || value.includes("landing")) return "Web Copy";
+      return "Business & Technical Writing";
+    }
+    if (categoryId === "graphic-video-branding") {
+      if (value.includes("video") || value.includes("editing") || value.includes("reel") || value.includes("short") || value.includes("podcast") || value.includes("animation") || value.includes("motion") || value.includes("visual effects")) return "Video & Motion";
+      if (value.includes("brand") || value.includes("identity") || value.includes("logo") || value.includes("creative") || value.includes("positioning")) return "Brand & Identity";
+      if (value.includes("ui") || value.includes("ux") || value.includes("figma") || value.includes("design system") || value.includes("interface")) return "UI/UX Design";
+      return "Graphic Design";
+    }
+    if (categoryId === "ecommerce-marketplaces") {
+      if (value.includes("amazon") || value.includes("marketplace")) return "Marketplaces";
+      if (value.includes("payment") || value.includes("inventory") || value.includes("order")) return "Commerce Operations";
+      if (value.includes("analytics") || value.includes("conversion") || value.includes("advertising")) return "Growth & Measurement";
+      return "Store Development";
+    }
+    if (categoryId === "data-analytics-bi") {
+      if (value.includes("power bi") || value.includes("dashboard") || value.includes("visualization")) return "Dashboards";
+      if (value.includes("database")) return "Database";
+      if (value.includes("migration") || value.includes("integration") || value.includes("clean")) return "Data Engineering";
+      return "Analytics & Reporting";
+    }
+    if (categoryId === "consulting-training") {
+      if (value.includes("training") || value.includes("knowledge")) return "Training";
+      if (value.includes("digital transformation") || value.includes("business process") || value.includes("strategy")) return "Transformation Strategy";
+      return "Technology Consulting";
+    }
+    return "Core Services";
+  };
+
+  const merged = existingServiceCategories.map((category) => {
+    const additions = existingServiceAdditions[category.id] ?? [];
+    const seenSlugs = new Set(category.services.map((service) => service.slug));
+    const uniqueAdditions = additions
+      .filter((service) => {
+        if (seenSlugs.has(service.slug)) return false;
+        seenSlugs.add(service.slug);
+        return true;
+      })
+      .map((service) => ({
+        title: service.title,
+        slug: service.slug,
+        description: service.description,
+        subcategory: getSubcategory(category.id, service.title),
+      }));
+    const services = [...category.services, ...uniqueAdditions].map((service) => ({
+      ...service,
+      subcategory: service.subcategory ?? getSubcategory(category.id, service.title),
+    }));
+    return {
+      ...category,
+      serviceCount: services.length,
+      services,
+    };
+  });
+
+  const seenSlugs = new Set(
+    merged.flatMap((category) => category.services.map((service) => service.slug)),
+  );
+  const expanded = serviceExpansionCategories.map((category) => {
+    const uniqueServices = category.services
+      .filter((service) => {
+        if (seenSlugs.has(service.slug)) return false;
+        seenSlugs.add(service.slug);
+        return true;
+      })
+      .map((service) => ({
+        title: service.title,
+        slug: service.slug,
+        description: service.description,
+        subcategory: getSubcategory(category.id, service.title),
+      }));
+    return {
+      id: category.id,
+      slug: category.slug,
+      title: category.title,
+      shortSummary: category.shortSummary,
+      description: category.description,
+      badge: category.badge,
+      serviceCount: uniqueServices.length,
+      featuredSlug: uniqueServices.some((service) => service.slug === category.featuredSlug)
+        ? category.featuredSlug
+        : (uniqueServices[0]?.slug ?? category.featuredSlug),
+      services: uniqueServices,
+    } satisfies ServiceCategory;
+  });
+
+  return [...merged, ...expanded];
+};
+
+export const serviceCategories: ServiceCategory[] = mergeExistingCategories();
 
 export const detailedServices: ServiceItem[] = [
   {
@@ -820,6 +1148,121 @@ export const detailedServices: ServiceItem[] = [
   },
 ];
 
+interface ExpandedServiceProfile {
+  audience: string[];
+  pains: string[];
+  approach: string;
+  pillars: { title: string; detail: string }[];
+  deliverables: string[];
+  benefits: { title: string; detail: string }[];
+  process: { step: number; title: string; summary: string }[];
+  faqs: { question: string; answer: string }[];
+}
+
+function getExpandedServiceProfile(
+  cat: ServiceCategory,
+  sub: { title: string; slug: string; description: string },
+): ExpandedServiceProfile {
+  const commonAudience = [
+    "Small and mid-sized organizations planning a new service scope",
+    "Internal teams needing reliable specialist implementation support",
+    "Organizations with existing systems that require controlled integration",
+  ];
+
+  const profiles: Partial<Record<ServiceCategoryKey, ExpandedServiceProfile>> = {
+    "it-infrastructure": {
+      audience: [...commonAudience, "Offices and campuses operating mixed network equipment"],
+      pains: ["Connectivity outages and inconsistent wireless coverage", "Unclear network addressing, routing, or security boundaries", "Unsupported or undocumented equipment configuration", "Slow diagnosis caused by missing topology and monitoring"],
+      approach: `Implementation for ${sub.title} starts with a documented assessment of network, access, and resilience requirements before equipment or policy changes.`,
+      pillars: [
+        { title: "Topology & Requirements", detail: "Map locations, links, devices, addressing, dependencies, and agreed availability requirements." },
+        { title: "Secure Segmentation", detail: "Apply least-access network, identity, management, and firewall boundaries appropriate to the environment." },
+        { title: "Validated Deployment", detail: "Stage configuration, test failover and critical paths, and document the final implementation." },
+        { title: "Operational Handover", detail: "Provide configuration records, backup procedures, and escalation guidance where included in scope." },
+      ],
+      deliverables: ["Network or system assessment notes", "Implementation plan and change checklist", "Configured devices or network services", "Topology and addressing documentation", "Test evidence and acceptance checklist", "Handover and support recommendations"],
+      benefits: [
+        { title: "Visibility", detail: "Documented topology and configuration make troubleshooting and future changes more predictable." },
+        { title: "Resilience", detail: "Failover and monitoring can reduce avoidable interruption for agreed critical services." },
+        { title: "Segmentation", detail: "Appropriate network boundaries help limit unnecessary access and exposure." },
+        { title: "Maintainability", detail: "Documented changes and ownership make support handover easier." },
+      ],
+      process: [
+        { step: 1, title: "Discovery & Site Assessment", summary: "Review locations, existing equipment, requirements, constraints, and service dependencies." },
+        { step: 2, title: "Design & Change Plan", summary: "Document addressing, topology, security boundaries, implementation steps, and rollback actions." },
+        { step: 3, title: "Staged Configuration", summary: "Prepare and review changes in a controlled sequence to limit disruption." },
+        { step: 4, title: "Connectivity Testing", summary: "Test critical traffic paths, access controls, failover behavior, and monitoring." },
+        { step: 5, title: "Documentation & Acceptance", summary: "Record configuration, test results, caveats, and agreed acceptance criteria." },
+        { step: 6, title: "Handover", summary: "Transfer credentials and documentation securely, with support boundaries agreed in writing." },
+      ],
+      faqs: [],
+    },
+    "cybersecurity": {
+      audience: [...commonAudience, "Organizations reviewing risk across people, endpoints, networks, and cloud systems"],
+      pains: ["Unknown or unprioritized vulnerabilities", "Excessive account or network access", "Inconsistent backup or recovery procedures", "Limited evidence for policy and incident response decisions"],
+      approach: `Security work for ${sub.title} is scoped by asset boundaries, approved test methods, and risk priorities before controls are changed.`,
+      pillars: [
+        { title: "Scope & Authorization", detail: "Define assets, exclusions, permitted testing, and required approvals before assessment or changes." },
+        { title: "Risk Prioritization", detail: "Assess findings by exposure, impact, likelihood, asset context, and available remediation." },
+        { title: "Proportionate Controls", detail: "Implement or recommend safeguards that fit the environment and operational constraints." },
+        { title: "Evidence & Recovery", detail: "Document decisions, validation evidence, exceptions, and recovery steps." },
+      ],
+      deliverables: ["Approved assessment scope", "Prioritized findings or control plan", "Implemented safeguards where in scope", "Validation evidence", "Remediation and exception documentation", "Operational handover notes"],
+      benefits: [
+        { title: "Risk Visibility", detail: "A defined scope makes exposure and remediation priorities easier to understand." },
+        { title: "Reduced Attack Surface", detail: "Hardening and access controls can reduce unnecessary exposure." },
+        { title: "Operational Clarity", detail: "Documented ownership and procedures support consistent security decisions." },
+        { title: "Recoverability", detail: "Validated backups and recovery plans help teams prepare for disruption." },
+      ],
+      process: [
+        { step: 1, title: "Authorization & Scope", summary: "Identify systems, exclusions, testing constraints, stakeholders, and evidence requirements." },
+        { step: 2, title: "Assessment", summary: "Review the agreed controls, configurations, identities, exposures, or recovery processes." },
+        { step: 3, title: "Prioritization", summary: "Classify findings according to context, impact, and feasible remediation." },
+        { step: 4, title: "Remediation", summary: "Implement or recommend controls with operational review and rollback plans." },
+        { step: 5, title: "Validation", summary: "Verify the control or remediation against the agreed test criteria." },
+        { step: 6, title: "Handover", summary: "Document findings, exceptions, ownership, and follow-up actions." },
+      ],
+      faqs: [],
+    },
+  };
+
+  return profiles[cat.id] ?? {
+    audience: [
+      ...commonAudience,
+      `Organizations requiring ${sub.title.toLowerCase()} without compromising existing operations`,
+    ],
+    pains: [
+      `Unclear scope or ownership for ${sub.title.toLowerCase()}`,
+      `Existing processes, tools, or teams are not currently coordinated around ${sub.title.toLowerCase()}`,
+      `Required documentation and acceptance criteria are incomplete or inconsistent`,
+      `Integrations and operational dependencies have not been validated`,
+    ],
+    approach: `${sub.title} begins with a requirements and dependency review for ${cat.title.toLowerCase()}, followed by an agreed implementation plan, staged execution, validation, and documented handover.`,
+    pillars: [
+      { title: "Requirements & Scope", detail: `Document objectives, constraints, decision-makers, and acceptance criteria specifically for ${sub.title}.` },
+      { title: "System & Workflow Fit", detail: `Align ${sub.title.toLowerCase()} with the organization's existing tools, people, content, infrastructure, and policies.` },
+      { title: "Controlled Delivery", detail: "Implement in reviewable stages with change control, evidence of work, and stakeholder checkpoints." },
+      { title: "Validation & Handover", detail: "Verify agreed outputs, document configuration or decisions, and transfer assets and responsibilities clearly." },
+    ],
+    deliverables: [`Discovery and scope documentation for ${sub.title}`, "Implementation or campaign plan as applicable", "Configured deliverables agreed in the proposal", "Testing and quality evidence", "Operational documentation and handover", "Maintenance or support terms when included"],
+    benefits: [
+      { title: "Defined Scope", detail: "Deliverables and acceptance criteria are documented before implementation." },
+      { title: "Operational Fit", detail: "The solution is planned around the organization's existing tools and constraints." },
+      { title: "Clear Ownership", detail: "Accounts, assets, source material, and handover obligations are identified." },
+      { title: "Maintainability", detail: "Documentation and agreed support boundaries help teams manage future changes." },
+    ],
+    process: [
+      { step: 1, title: "Discovery", summary: "Review objectives, stakeholders, existing systems, constraints, and success criteria." },
+      { step: 2, title: "Scope & Plan", summary: "Document requirements, dependencies, responsibilities, and acceptance conditions." },
+      { step: 3, title: "Preparation", summary: "Prepare access, source materials, environments, and implementation sequences." },
+      { step: 4, title: "Implementation", summary: "Deliver the agreed work in stages with relevant stakeholder review." },
+      { step: 5, title: "Validation", summary: "Test outputs against documented requirements and record any exceptions." },
+      { step: 6, title: "Handover", summary: "Provide the agreed documentation, access, and maintenance guidance." },
+    ],
+    faqs: [],
+  };
+}
+
 export function getServiceBySlug(slug: string): ServiceItem | undefined {
   // First check detailed services
   const found = detailedServices.find((s) => s.slug === slug);
@@ -829,6 +1272,25 @@ export function getServiceBySlug(slug: string): ServiceItem | undefined {
   for (const cat of serviceCategories) {
     const sub = cat.services.find((s) => s.slug === slug);
     if (sub) {
+      const profile = getExpandedServiceProfile(cat, sub);
+      const faqs = profile.faqs.length > 0 ? profile.faqs : [
+        {
+          question: `How is ${sub.title} scoped?`,
+          answer: `For ${sub.title.toLowerCase()}, scope is established from the organization’s objectives, current systems, responsibilities, dependencies, approved assets or access, expected deliverables, and acceptance criteria. Commercial terms and exclusions are documented before implementation.`,
+        },
+        {
+          question: `What information is needed to begin ${sub.title}?`,
+          answer: `Typical inputs include ${sub.description.toLowerCase()} Existing workflows, asset or system access, brand or operational requirements, stakeholder decisions, integration constraints, target timelines, and measurable success criteria help reduce rework.`,
+        },
+        {
+          question: `How does ${sub.title} fit with existing systems or teams?`,
+          answer: `Fit is evaluated during discovery against existing tools, permissions, vendors, team responsibilities, security policies, and operational constraints. Integration or handover requirements are confirmed in the implementation plan rather than assumed.`,
+        },
+        {
+          question: `How is the quality of ${sub.title} measured?`,
+          answer: `Quality checks are defined before delivery and may include requirements review, configuration or content review, stakeholder acceptance, testing evidence, documentation completeness, and relevant platform or process validation.`,
+        },
+      ];
       return {
         id: sub.slug,
         slug: sub.slug,
@@ -836,94 +1298,23 @@ export function getServiceBySlug(slug: string): ServiceItem | undefined {
         category: cat.id,
         categoryName: cat.title,
         shortDescription: sub.description,
-        heroHeadline: `${sub.title} for Your Business Workflows`,
-        heroSubheadline: `Professional ${sub.title.toLowerCase()} tailored to your operational workflows, compliance requirements, and business goals.`,
+        heroHeadline: `${sub.title} for ${cat.title}`,
+        heroSubheadline: `${sub.description} This engagement is tailored to approved requirements, existing systems, stakeholder responsibilities, and operational constraints.`,
         clientProblem: {
-          title: `Requirements to Clarify for ${sub.title}`,
-          description: `The needs for ${sub.title.toLowerCase()} vary by organization. Discovery should identify the current process, system constraints, required integrations, and acceptance criteria.`,
-          painPoints: [
-            "Existing workflows and system limitations",
-            "Data exchange requirements with current tools",
-            "Access control, privacy, and operational requirements",
-            "Maintenance and support expectations after launch",
-          ],
+          title: `${sub.title} Requirements & Operational Fit`,
+          description: `The practical scope of ${sub.title.toLowerCase()} depends on the organization's current ${cat.title.toLowerCase()}, systems, team responsibilities, and desired outcomes. Discovery identifies constraints and acceptance criteria before work starts.`,
+          painPoints: profile.pains,
         },
         ourSolution: {
-          title: `Disciplined Engineering for ${sub.title}`,
-          description: `The implementation approach for ${sub.title.toLowerCase()} is defined after reviewing requirements, existing systems, and delivery constraints.`,
-          pillars: [
-            {
-              title: "Architecture Based on Scope",
-              detail: "Select application structure, data models, and hosting according to the agreed requirements.",
-            },
-            {
-              title: "Integration Planning",
-              detail: "Confirm supported APIs, data ownership, and failure handling with each relevant provider.",
-            },
-            {
-              title: "Ownership & Handover",
-              detail: "Code and project asset ownership and handover follow the terms agreed in the project contract.",
-            },
-            {
-              title: "Quality & Support Planning",
-              detail: "Testing coverage, release checks, warranty, and ongoing support are agreed for the project.",
-            },
-          ],
+          title: `${sub.title}: A Structured Delivery Approach`,
+          description: profile.approach,
+          pillars: profile.pillars,
         },
-        deliverables: [
-          `Requirements and architecture documentation for ${sub.title}, as scoped`,
-          "User flows or interface prototypes when required",
-          "Application code and automated tests defined in the project scope",
-          "API integrations selected during discovery",
-          "Repository access and handover as agreed in the contract",
-          "Warranty and post-launch support terms documented in the agreement",
-        ],
-        suitableFor: [
-          "Startups and founders seeking a scoped product engineering engagement",
-          "Small and mid-sized enterprises modernizing digital systems",
-          "Organizations needing custom integrations and reliable tech support",
-          "International companies looking for an accountable remote engineering partner",
-        ],
-        businessBenefits: [
-          {
-            title: "Workflow Fit",
-            detail: "Assess whether the proposed workflow addresses the operational needs identified during discovery.",
-          },
-          {
-            title: "Defined Scope",
-            detail: "Document deliverables, assumptions, dependencies, and commercial terms in the project agreement.",
-          },
-          {
-            title: "Security Requirements",
-            detail: "Identify the relevant access, data protection, and compliance requirements before implementation.",
-          },
-          {
-            title: "Maintenance Planning",
-            detail: "Consider expected usage and future changes when choosing the initial architecture.",
-          },
-        ],
-        process: [
-          { step: 1, title: "Discovery & Requirements", summary: "We audit your requirements, interview stakeholders, and document the scope." },
-          { step: 2, title: "Architecture & Blueprint", summary: "We define data models, security boundaries, and technical specifications." },
-          { step: 3, title: "Design & Prototyping", summary: "We create interactive prototypes to validate workflows before coding." },
-          { step: 4, title: "Sprint Development", summary: "Review cadence, staging access, and demonstration frequency are agreed during scoping." },
-          { step: 5, title: "QA & Deployment", summary: "Testing and release checks follow the acceptance criteria and deployment plan." },
-          { step: 6, title: "Support & Handoff", summary: "Repository access, training, warranty, and ongoing support follow the project agreement." },
-        ],
-        faqs: [
-          {
-            question: `How do you scope and price ${sub.title}?`,
-            answer: `Pricing and delivery terms are set out in a proposal after the requirements and project scope are reviewed.`,
-          },
-          {
-            question: `Do we own all the code and assets for ${sub.title}?`,
-            answer: `Ownership, repository access, and handover terms for code, assets, and documentation are defined in the written project agreement.`,
-          },
-          {
-            question: "How do you manage communication with remote international clients?",
-            answer: "Communication channels, meeting cadence, staging access, and working-hour overlap are agreed during scoping and documented in the delivery plan.",
-          },
-        ],
+        deliverables: profile.deliverables,
+        suitableFor: profile.audience,
+        businessBenefits: profile.benefits,
+        process: profile.process,
+        faqs,
         relatedServiceSlugs: cat.services.filter((s) => s.slug !== sub.slug).slice(0, 3).map((s) => s.slug),
       };
     }
