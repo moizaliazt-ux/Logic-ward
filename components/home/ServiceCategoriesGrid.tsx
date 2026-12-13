@@ -15,6 +15,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { serviceCategories } from "@/lib/data/services";
+import { ServiceCategoryImage } from "@/components/services/ServiceCategoryImage";
 
 export function ServiceCategoriesGrid() {
   const [activeCategory, setActiveCategory] = useState<string>(serviceCategories[0].id);
@@ -110,6 +111,11 @@ export function ServiceCategoriesGrid() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Category Overview Card */}
           <div className="lg:col-span-5 bg-brand-card rounded-2xl border border-brand-border p-7 sm:p-8 space-y-6 shadow-sm">
+            <ServiceCategoryImage
+              categoryId={selectedCategory.id}
+              className="aspect-video w-full rounded-xl border border-brand-border"
+              sizes="(max-width: 1024px) 100vw, 40vw"
+            />
             <div className="w-12 h-12 rounded-xl bg-brand-elevated border border-brand-border flex items-center justify-center">
               {getCategoryIcon(selectedCategory.id)}
             </div>

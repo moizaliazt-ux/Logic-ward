@@ -22,6 +22,7 @@ import {
   SearchCheck,
 } from "lucide-react";
 import { serviceCategories } from "@/lib/data/services";
+import { ServiceCategoryImage } from "@/components/services/ServiceCategoryImage";
 
 export function ServiceDirectory() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -122,7 +123,7 @@ export function ServiceDirectory() {
   return (
     <div className="space-y-10">
       {/* Search and Category Filter Bar */}
-      <div className="p-6 rounded-2xl bg-brand-card border border-brand-border space-y-5 shadow-sm">
+      <div className="min-w-0 max-w-full overflow-hidden p-6 rounded-2xl bg-brand-card border border-brand-border space-y-5 shadow-sm">
         <div className="flex flex-col md:flex-row items-center gap-4">
           {/* Accessible Live Search Input */}
           <div className="relative w-full md:flex-1">
@@ -157,7 +158,7 @@ export function ServiceDirectory() {
         </div>
 
         {/* Category Filter Pills */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none pt-2 border-t border-brand-border">
+        <div className="flex w-full min-w-0 max-w-full items-center gap-2 overflow-x-auto pb-2 scrollbar-none pt-2 border-t border-brand-border">
           <span className="text-xs text-brand-muted font-semibold uppercase tracking-wider flex items-center gap-1.5 mr-2">
             <Filter className="w-3.5 h-3.5 text-brand-accent" />
             Discipline:
@@ -184,7 +185,7 @@ export function ServiceDirectory() {
           })}
         </div>
         {subcategories.length > 0 && (
-          <div className="flex items-center gap-3 border-t border-brand-border pt-4">
+          <div className="flex flex-wrap items-center gap-3 border-t border-brand-border pt-4">
             <label htmlFor="service-subcategory" className="text-xs font-semibold uppercase tracking-wider text-brand-muted">
               Subcategory
             </label>
@@ -192,7 +193,7 @@ export function ServiceDirectory() {
               id="service-subcategory"
               value={selectedSubcategory}
               onChange={(event) => setSelectedSubcategory(event.target.value)}
-              className="min-h-11 max-w-full rounded-lg border border-brand-border bg-brand-surface px-3 py-2 text-xs text-brand-text focus:border-brand-accent focus:outline-none"
+              className="min-h-11 w-full max-w-full rounded-lg border border-brand-border bg-brand-surface px-3 py-2 text-xs text-brand-text focus:border-brand-accent focus:outline-none sm:w-auto"
             >
               <option value="all">All subcategories</option>
               {subcategories.map((subcategory) => (
@@ -230,6 +231,11 @@ export function ServiceDirectory() {
               {/* Category Group Header */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-brand-border gap-3">
                 <div className="flex items-center gap-3">
+                  <ServiceCategoryImage
+                    categoryId={cat.id}
+                    className="hidden h-16 w-24 flex-shrink-0 rounded-lg border border-brand-border sm:block"
+                    sizes="96px"
+                  />
                   <div className="w-10 h-10 rounded-xl bg-brand-card border border-brand-border flex items-center justify-center shadow-2xs">
                     {getCategoryIcon(cat.id)}
                   </div>

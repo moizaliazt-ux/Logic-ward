@@ -14,6 +14,7 @@ import {
   getArticleReadTime,
   getRelatedArticles,
   articlesData,
+  slugifyInsightLabel,
 } from "@/lib/data/insights";
 import { siteConfig } from "@/lib/site-config";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
@@ -121,9 +122,12 @@ export default async function ArticleDetailPage({
 
           <div className="max-w-4xl space-y-4">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="px-3 py-1 rounded-full text-xs font-mono uppercase tracking-[0.72px] bg-brand-card  text-brand-text border border-brand-border">
+              <Link
+                href={`/insights/category/${slugifyInsightLabel(article.category)}`}
+                className="px-3 py-1 rounded-full text-xs font-mono uppercase tracking-[0.72px] bg-brand-card text-brand-text border border-brand-border hover:border-brand-accent"
+              >
                 {article.category}
-              </span>
+              </Link>
               {article.publishDate && (
                 <span className="text-xs font-mono text-brand-muted flex items-center gap-1">
                   <Calendar className="w-3 h-3" />
@@ -241,13 +245,14 @@ export default async function ArticleDetailPage({
                   Tags & Disciplines:
                 </span>
                 <div className="flex flex-wrap gap-1.5">
-                  {article.tags.map((t, idx) => (
-                    <span
-                      key={idx}
-                      className="px-2 py-0.5 rounded text-[10px] font-mono bg-brand-background border border-brand-border  text-brand-text"
+                  {article.tags.map((tag) => (
+                    <Link
+                      key={tag}
+                      href={`/insights/tag/${slugifyInsightLabel(tag)}`}
+                      className="px-2 py-0.5 rounded text-[10px] font-mono bg-brand-background border border-brand-border text-brand-text hover:border-brand-accent"
                     >
-                      #{t}
-                    </span>
+                      #{tag}
+                    </Link>
                   ))}
                 </div>
               </div>

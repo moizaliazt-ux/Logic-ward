@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { serviceCategories } from "@/lib/data/services";
+import { trackLogicwardEvent } from "@/lib/analytics";
 
 export function ContactForm() {
   const [formData, setFormData] = useState({
@@ -19,6 +20,7 @@ export function ContactForm() {
     budget: "Not sure yet",
     projectDetails: "",
     consent: false,
+    _hp_website: "",
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -82,6 +84,10 @@ export function ContactForm() {
       }
 
       setSubmittedData({ ...formData });
+      trackLogicwardEvent("generate_lead", {
+        form_name: "project_inquiry",
+        service: formData.service,
+      });
     } catch (error) {
       setSubmissionError(
         error instanceof Error ? error.message : "We couldn't send your inquiry. Please try again.",
@@ -134,6 +140,7 @@ export function ContactForm() {
                 budget: "Not sure yet",
                 projectDetails: "",
                 consent: false,
+                _hp_website: "",
               });
             }}
             className="px-5 py-3.5 rounded-lg font-medium text-brand-text bg-brand-background border border-brand-border hover:bg-brand-elevated transition-colors text-sm text-center"
@@ -152,6 +159,16 @@ export function ContactForm() {
       noValidate
       aria-labelledby="contact-form-heading"
     >
+      <input
+        type="text"
+        name="_hp_website"
+        tabIndex={-1}
+        autoComplete="off"
+        value={formData._hp_website}
+        onChange={(event) => setFormData({ ...formData, _hp_website: event.target.value })}
+        className="absolute left-[-10000px] h-px w-px overflow-hidden"
+        aria-hidden="true"
+      />
       <div className="space-y-1">
         <h2 id="contact-form-heading" className="text-xl font-bold text-brand-text tracking-tight">
           Project Consultation Request

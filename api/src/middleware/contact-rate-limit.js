@@ -14,3 +14,14 @@ export const contactRateLimit = rateLimit({
 	},
 	validate: { trustProxy: false },
 });
+
+export const newsletterRateLimit = rateLimit({
+	windowMs: 15 * 60 * 1000,
+	max: 5,
+	standardHeaders: true,
+	legacyHeaders: false,
+	message: {
+		error: 'Too many subscription requests from this IP. Please try again later.',
+	},
+	validate: { trustProxy: false },
+});

@@ -305,3 +305,11 @@ export function getRelatedArticles(article: Article): Article[] {
     .filter((related): related is Article => related !== undefined);
 }
 
+export function slugifyInsightLabel(label: string): string {
+  return label
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+

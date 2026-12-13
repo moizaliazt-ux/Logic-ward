@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
 import { ShieldCheck, ChevronRight } from "lucide-react";
+import { CookiePreferences } from "@/components/analytics/CookiePreferences";
 
 export const metadata: Metadata = {
   title: "Cookie Policy",
@@ -26,7 +27,7 @@ export default function CookiePolicyPage() {
       <div className="space-y-4 pb-8 border-b border-brand-border">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-[0.72px] bg-brand-card border border-brand-border  text-brand-text">
           <ShieldCheck className="w-3.5 h-3.5 text-brand-muted" />
-          <span>Last Updated: November 2026</span>
+          <span>Last Updated: December 2026</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-brand-text">
           Cookie Policy
@@ -37,17 +38,18 @@ export default function CookiePolicyPage() {
       </div>
 
       <div className="pt-8 space-y-10 text-sm text-brand-muted leading-relaxed">
+        <CookiePreferences />
         <section className="space-y-3">
           <h2 className="text-lg font-bold text-brand-text tracking-tight">1. Strictly Necessary Cookies</h2>
           <p>
-            This website does not currently implement inquiry-form persistence or analytics cookies. Hosting infrastructure may use essential technical storage depending on the production configuration; that configuration should be reviewed before launch.
+            This website does not currently implement inquiry-form persistence. Hosting infrastructure may use essential technical storage depending on the production configuration; that configuration should be reviewed before launch.
           </p>
         </section>
 
         <section className="space-y-3">
           <h2 className="text-lg font-bold text-brand-text tracking-tight">2. Analytics & Performance</h2>
           <p>
-            No analytics or advertising tracking is configured in this website codebase.
+            No GA4 or Google Tag Manager identifier is active by default. Analytics loading is environment-gated and remains disabled unless an approved identifier is configured. If analytics is enabled, applicable consent requirements and a consent management mechanism must be reviewed before deployment.
           </p>
         </section>
 

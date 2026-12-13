@@ -5,6 +5,7 @@ import { ArrowRight, ChevronRight } from "lucide-react";
 import { serviceCategories } from "@/lib/data/services";
 import { siteConfig } from "@/lib/site-config";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
+import { ServiceCategoryImage } from "@/components/services/ServiceCategoryImage";
 
 export function generateStaticParams() {
   return serviceCategories.map((category) => ({ slug: category.slug }));
@@ -55,12 +56,20 @@ export default async function ServiceCategoryPage({
             <ChevronRight className="h-3 w-3" />
             <span className="text-brand-text">{category.title}</span>
           </nav>
-          <div className="max-w-3xl space-y-4">
-            <span className="inline-flex rounded-md border border-brand-border bg-brand-card px-3 py-1 text-xs font-mono uppercase tracking-wider text-brand-accent">
-              {category.badge}
-            </span>
-            <h1 className="text-3xl font-bold leading-tight tracking-tight sm:text-5xl">{category.title}</h1>
-            <p className="text-base leading-relaxed text-brand-secondary sm:text-lg">{category.description}</p>
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            <div className="max-w-3xl space-y-4 lg:col-span-7">
+              <span className="inline-flex rounded-md border border-brand-border bg-brand-card px-3 py-1 text-xs font-mono uppercase tracking-wider text-brand-accent">
+                {category.badge}
+              </span>
+              <h1 className="text-3xl font-bold leading-tight tracking-tight sm:text-5xl">{category.title}</h1>
+              <p className="text-base leading-relaxed text-brand-secondary sm:text-lg">{category.description}</p>
+            </div>
+            <ServiceCategoryImage
+              categoryId={category.id}
+              priority
+              className="aspect-video rounded-2xl border border-brand-border lg:col-span-5"
+              sizes="(max-width: 1024px) 100vw, 40vw"
+            />
           </div>
         </div>
       </section>

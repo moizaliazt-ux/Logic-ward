@@ -61,3 +61,14 @@ build/
 .env
 .env.*
 !.env.example
+!api/.env.example
+/api/data/
+node_modules/
+**/node_modules/
+.next/
+out/
+dist/
+build/
+.env
+.env.*
+!.env.example

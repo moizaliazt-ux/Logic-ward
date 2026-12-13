@@ -9,6 +9,7 @@ import { TechStackMatrix } from "@/components/home/TechStackMatrix";
 import { InsightsPreview } from "@/components/home/InsightsPreview";
 import { FAQSection } from "@/components/home/FAQSection";
 import { ConversionCTA } from "@/components/home/ConversionCTA";
+import { VerifiedTestimonials } from "@/components/social-proof/VerifiedTestimonials";
 
 export default function HomePage() {
   return (
@@ -19,6 +20,7 @@ export default function HomePage() {
       <SolutionsPreview />
       <FeaturedWork />
       <ProcessTimeline />
+      <VerifiedTestimonials />
       <TechStackMatrix />
       <InsightsPreview />
       <FAQSection />

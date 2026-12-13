@@ -5,6 +5,8 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { OrganizationJsonLd, WebsiteJsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/lib/site-config";
+import { AnalyticsLoader } from "@/components/analytics/AnalyticsLoader";
+import { CookieConsentBanner } from "@/components/analytics/CookieConsentBanner";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -84,11 +86,13 @@ export default function RootLayout({
       <head>
         <OrganizationJsonLd />
         <WebsiteJsonLd />
+        <AnalyticsLoader />
       </head>
       <body className="min-h-full flex flex-col bg-brand-background text-brand-text font-sans selection:bg-brand-accent/20 selection:text-brand-text">
         <Navbar />
         <main className="flex-1 flex flex-col">{children}</main>
         <Footer />
+        <CookieConsentBanner />
       </body>
     </html>
   );

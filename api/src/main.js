@@ -74,11 +74,24 @@ app.use((req, res, next) => {
 	next();
 });
 
+const configuredOrigins = (process.env.CORS_ORIGIN || '')
+	.split(',')
+	.map((origin) => origin.trim())
+	.filter(Boolean);
+const developmentOrigins = new Set([
+	'http://localhost:3000',
+	'http://127.0.0.1:3000',
+]);
+
 app.use(cors({
-	origin: (process.env.CORS_ORIGIN || '')
-		.split(',')
-		.map((origin) => origin.trim())
-		.filter(Boolean),
+	origin: (origin, callback) => {
+		if (!origin) {
+			return callback(null, true);
+		}
+		const allowed = configuredOrigins.includes(origin)
+			|| (process.env.NODE_ENV !== 'production' && developmentOrigins.has(origin));
+		callback(allowed ? null : new Error('Origin is not allowed by CORS'), allowed);
+	},
 	credentials: true,
 }));
 app.use(morgan('combined'));

@@ -8,6 +8,7 @@ import { articlesData, getArticleReadTime } from "@/lib/data/insights";
 export function InsightsDirectory() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [selectedTag, setSelectedTag] = useState<string>("All");
 
   const categories = [
     "All",
@@ -16,10 +17,14 @@ export function InsightsDirectory() {
     "Strategy & Growth",
     "Engineering",
   ];
+  const tags = ["All", ...Array.from(new Set(articlesData.flatMap((article) => article.tags))).sort()];
 
   const filteredArticles = useMemo(() => {
     return articlesData.filter((art) => {
       if (selectedCategory !== "All" && art.category !== selectedCategory) {
+        return false;
+      }
+      if (selectedTag !== "All" && !art.tags.includes(selectedTag)) {
         return false;
       }
       if (!searchTerm.trim()) return true;
@@ -30,7 +35,7 @@ export function InsightsDirectory() {
         art.tags.some((t) => t.toLowerCase().includes(q))
       );
     });
-  }, [searchTerm, selectedCategory]);
+  }, [searchTerm, selectedCategory, selectedTag]);
 
   return (
     <div className="space-y-10">
@@ -71,6 +76,29 @@ export function InsightsDirectory() {
             );
           })}
         </div>
+        <div
+          role="group"
+          aria-label="Filter articles by tag"
+          className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none border-t border-brand-border pt-3"
+        >
+          {tags.map((tag) => {
+            const isSelected = selectedTag === tag;
+            return (
+              <button
+                key={tag}
+                onClick={() => setSelectedTag(tag)}
+                aria-pressed={isSelected}
+                className={`min-h-11 rounded-lg border px-3 py-1.5 text-xs whitespace-nowrap ${
+                  isSelected
+                    ? "border-brand-accent bg-brand-accent text-brand-background"
+                    : "border-brand-border bg-brand-background text-brand-muted hover:text-brand-text"
+                }`}
+              >
+                {tag}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {filteredArticles.length === 0 ? (
@@ -82,6 +110,7 @@ export function InsightsDirectory() {
             onClick={() => {
               setSearchTerm("");
               setSelectedCategory("All");
+              setSelectedTag("All");
             }}
             className="mt-2 inline-flex min-h-11 items-center px-3 text-xs font-mono text-brand-text hover:underline"
           >
@@ -118,12 +147,13 @@ export function InsightsDirectory() {
                 </p>
                 <div className="mt-5 flex flex-wrap gap-2">
                   {article.tags.map((tag) => (
-                    <span
+                    <Link
                       key={tag}
-                      className="rounded-md border border-brand-border px-2.5 py-1.5 text-[11px] font-mono text-brand-muted"
+                      href={`/insights/tag/${tag.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`}
+                      className="rounded-md border border-brand-border px-2.5 py-1.5 text-[11px] font-mono text-brand-muted hover:border-brand-accent hover:text-brand-text"
                     >
                       {tag}
-                    </span>
+                    </Link>
                   ))}
                 </div>
                 <Link

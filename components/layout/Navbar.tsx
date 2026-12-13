@@ -424,6 +424,12 @@ export function Navbar() {
                       Frequently Asked Questions
                     </Link>
                     <Link
+                      href="/careers"
+                      className="px-3 py-1.5 rounded-lg text-xs text-brand-secondary hover:text-brand-text hover:bg-brand-elevated transition-colors block"
+                    >
+                      Careers & Internships
+                    </Link>
+                    <Link
                       href="/contact"
                       className="px-3 py-1.5 rounded-lg text-xs text-brand-secondary hover:text-brand-text hover:bg-brand-elevated transition-colors block"
                     >

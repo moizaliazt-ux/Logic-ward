@@ -181,6 +181,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/careers" className="hover:text-brand-text transition-colors">
+                  Careers & Internships
+                </Link>
+              </li>
+              <li>
                 <Link href="/insights" className="hover:text-brand-text transition-colors">
                   Engineering Insights
                 </Link>

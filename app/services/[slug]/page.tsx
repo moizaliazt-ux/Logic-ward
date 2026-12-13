@@ -20,6 +20,7 @@ import {
 import { getWhatsAppUrl, siteConfig } from "@/lib/site-config";
 import { ServiceJsonLd, BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { ConversionCTA } from "@/components/home/ConversionCTA";
+import { ServiceCategoryImage } from "@/components/services/ServiceCategoryImage";
 
 export const instant = false;
 
@@ -165,7 +166,14 @@ export default async function ServiceDetailPage({
             </div>
 
             {/* Quick Service Specification Card */}
-            <div className="lg:col-span-4 p-6 rounded-2xl bg-brand-card border border-brand-border text-xs font-mono space-y-4 shadow-md">
+            <div className="lg:col-span-4 space-y-4">
+              <ServiceCategoryImage
+                categoryId={service.category}
+                priority
+                className="aspect-[4/3] w-full rounded-2xl border border-brand-border"
+                sizes="(max-width: 1024px) 100vw, 33vw"
+              />
+              <div className="p-6 rounded-2xl bg-brand-card border border-brand-border text-xs font-mono space-y-4 shadow-md">
               <span className="text-brand-accent uppercase font-bold tracking-wider block">
                 SCOPE & DELIVERY NOTES
               </span>
@@ -185,6 +193,7 @@ export default async function ServiceDetailPage({
                 <div className="flex justify-between">
                   <span className="text-brand-muted">REVIEWS:</span>
                   <span className="text-brand-text font-semibold">Agreed cadence</span>
+                </div>
                 </div>
               </div>
             </div>

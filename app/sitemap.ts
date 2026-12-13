@@ -7,7 +7,7 @@ import {
 } from "@/lib/data/services";
 import { solutionsData } from "@/lib/data/solutions";
 import { portfolioProjects } from "@/lib/data/portfolio";
-import { articlesData } from "@/lib/data/insights";
+import { articlesData, slugifyInsightLabel } from "@/lib/data/insights";
 import { industriesData } from "@/lib/data/industries";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -82,6 +82,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/careers`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
       url: `${baseUrl}/privacy`,
       lastModified: new Date(),
       changeFrequency: "yearly",
@@ -150,6 +156,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
+  const insightCategoryRoutes: MetadataRoute.Sitemap =
+    Array.from(new Set(articlesData.map((article) => slugifyInsightLabel(article.category))))
+      .map((slug) => ({
+        url: `${baseUrl}/insights/category/${slug}`,
+        lastModified: new Date(),
+        changeFrequency: "monthly",
+        priority: 0.65,
+      }));
+
+  const insightTagRoutes: MetadataRoute.Sitemap =
+    Array.from(new Set(articlesData.flatMap((article) =>
+      article.tags.map((tag) => slugifyInsightLabel(tag)),
+    ))).map((slug) => ({
+      url: `${baseUrl}/insights/tag/${slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.55,
+    }));
+
   const routes = [
     ...staticRoutes,
     ...serviceCategoryRoutes,
@@ -158,6 +183,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...industryRoutes,
     ...workRoutes,
     ...insightRoutes,
+    ...insightCategoryRoutes,
+    ...insightTagRoutes,
   ];
 
   const seenUrls = new Set<string>();
