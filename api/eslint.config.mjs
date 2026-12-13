@@ -2,7 +2,7 @@ import js from '@eslint/js';
 import importPlugin from 'eslint-plugin-import';
 import globals from 'globals';
 
-export default [
+const eslintConfig = [
 	{ ignores: ['node_modules/**'] },
 	js.configs.recommended,
 	{
@@ -32,3 +32,5 @@ export default [
 		},
 	},
 ];
+
+export default eslintConfig;

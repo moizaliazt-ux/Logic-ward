@@ -132,7 +132,7 @@ app.use(async (req, res, next) => {
 		});
 		const body = await response.arrayBuffer();
 		return res.send(Buffer.from(body));
-	} catch (e) {
+	} catch {
 		next();
 	}
 });
