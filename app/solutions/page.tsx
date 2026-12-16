@@ -17,11 +17,15 @@ import {
 } from "lucide-react";
 import { solutionsData } from "@/lib/data/solutions";
 import { ConversionCTA } from "@/components/home/ConversionCTA";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Management Solutions & Custom ERP Systems",
   description:
     "Example outlines for ERP, CRM, education, HRM, inventory, POS, booking, and reporting systems. Project requirements and scope are confirmed individually.",
+  alternates: {
+    canonical: `${siteConfig.url}/solutions`,
+  },
 };
 
 export default function SolutionsPage() {

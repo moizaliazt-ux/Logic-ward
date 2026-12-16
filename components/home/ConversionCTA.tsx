@@ -41,7 +41,7 @@ export function ConversionCTA() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
           <Link
             href="/contact"
-            className="w-full sm:w-auto px-7 py-3.5 rounded-lg text-sm font-semibold text-brand-background bg-brand-accent hover:bg-brand-accent-hover transition-all text-center shadow-sm shadow-brand-background/25 inline-flex items-center justify-center gap-2 group"
+            className="lw-button-primary w-full sm:w-auto group"
           >
             <span>Start a Project</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

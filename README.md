@@ -122,6 +122,15 @@ npm start
 
 Deploy the application repository root to a host that supports the Next.js App Router and the Node.js version required by Next.js 16. The project is not configured as a static export; use a compatible Next.js server or managed Next.js runtime. Select and configure a hosting provider, domain, and HTTPS setup as part of deployment. No provider-specific settings or credentials are present in this repository.
 
+## Performance configuration
+
+- Next.js image optimization serves AVIF/WebP where supported and uses explicit device and image size sets.
+- Optimized images retain the existing source files in `public/`; source JPEGs are not overwritten.
+- Image derivatives use a seven-day minimum cache TTL in `next.config.ts`.
+- The monospace font is loaded only where used and is not preloaded globally.
+- Static and data pages remain pre-rendered or statically generated where possible.
+- Contact submissions, newsletter subscriptions, consent preferences, and analytics remain dynamic browser/API flows and are not cached as user data.
+
 ## Important implementation notes
 
 - `/company` and `/work` are the primary company and work routes. `/about` and `/portfolio` remain compatible aliases.

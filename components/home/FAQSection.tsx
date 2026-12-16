@@ -45,6 +45,8 @@ export function FAQSection() {
                   onClick={() => toggle(index)}
                   className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent rounded-2xl"
                   aria-expanded={isOpen}
+                  aria-controls={`faq-panel-${faq.id}`}
+                  id={`faq-button-${faq.id}`}
                 >
                   <span className="text-sm sm:text-base font-bold text-brand-text">
                     {faq.question}
@@ -61,7 +63,12 @@ export function FAQSection() {
                 </button>
 
                 {isOpen && (
-                  <div className="px-6 pb-6 pt-1 text-xs sm:text-sm text-brand-secondary leading-relaxed border-t border-brand-border">
+                  <div
+                    id={`faq-panel-${faq.id}`}
+                    role="region"
+                    aria-labelledby={`faq-button-${faq.id}`}
+                    className="px-6 pb-6 pt-1 text-xs sm:text-sm text-brand-secondary leading-relaxed border-t border-brand-border"
+                  >
                     {faq.answer}
                   </div>
                 )}

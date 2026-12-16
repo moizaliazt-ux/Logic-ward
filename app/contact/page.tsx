@@ -15,6 +15,9 @@ export const metadata: Metadata = {
   title: "Contact Us — Project Consultation & Technical Scoping",
   description:
     "Discuss your software, digital product, automation, or infrastructure requirements with Logicward and explore a practical next step.",
+  alternates: {
+    canonical: `${siteConfig.url}/contact`,
+  },
 };
 
 export default function ContactPage() {
@@ -59,7 +62,7 @@ export default function ContactPage() {
           <div className="lg:col-span-5 space-y-6">
             {/* WhatsApp Quick Channel Card */}
             {whatsAppUrl && (
-            <div className="p-6 rounded-[24px] bg-brand-card border border-brand-border space-y-4 shadow-md shadow-brand-background/20">
+            <div className="lw-card p-6 space-y-4">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-brand-background border border-brand-border  text-brand-text flex items-center justify-center">
                   <Phone className="w-5 h-5" />
@@ -91,7 +94,7 @@ export default function ContactPage() {
             )}
 
             {/* Direct Channels */}
-            <div className="p-6 rounded-[24px] bg-brand-card border border-brand-border space-y-5 shadow-md shadow-brand-background/20">
+            <div className="lw-card p-6 space-y-5">
               <h3 className="text-xs font-mono uppercase tracking-[0.72px] text-brand-text">
                 Direct Channels & Details
               </h3>
@@ -169,7 +172,7 @@ export default function ContactPage() {
             </div>
 
             {/* Sensitive Information Notice */}
-            <div className="p-6 rounded-[24px] bg-brand-card border border-brand-border space-y-3 shadow-md shadow-brand-background/20">
+            <div className="lw-card p-6 space-y-3">
               <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.72px] text-brand-text">
                 <AlertCircle className="w-4 h-4" />
                 <span>Sharing Sensitive Information</span>

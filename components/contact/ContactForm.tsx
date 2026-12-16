@@ -155,7 +155,7 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="p-6 sm:p-10 rounded-[24px] bg-brand-card border border-brand-border space-y-6 shadow-md shadow-brand-background/20"
+      className="lw-card p-6 sm:p-10 space-y-6"
       noValidate
       aria-labelledby="contact-form-heading"
     >
@@ -200,7 +200,7 @@ export function ContactForm() {
             required
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? "contact-name-error" : undefined}
-            className={`w-full px-4 py-2.5 rounded-xl bg-brand-background border text-sm text-brand-text placeholder-brand-muted/50 focus:outline-none transition-colors ${
+            className={`lw-field ${
               errors.name
                 ? "border-brand-accent focus:border-brand-accent"
                 : "border-brand-border focus:border-brand-accent"
@@ -226,7 +226,7 @@ export function ContactForm() {
             required
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? "contact-email-error" : undefined}
-            className={`w-full px-4 py-2.5 rounded-xl bg-brand-background border text-sm text-brand-text placeholder-brand-muted/50 focus:outline-none transition-colors ${
+            className={`lw-field ${
               errors.email
                 ? "border-brand-accent focus:border-brand-accent"
                 : "border-brand-border focus:border-brand-accent"
@@ -249,7 +249,7 @@ export function ContactForm() {
             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
             placeholder="+92 300 0000000 or +1 555 0000"
             autoComplete="tel"
-            className="w-full px-4 py-2.5 rounded-xl bg-brand-background border border-brand-border text-sm text-brand-text placeholder-brand-muted/50 focus:outline-none focus:border-brand-accent transition-colors"
+            className="lw-field"
           />
         </div>
 
@@ -264,7 +264,7 @@ export function ContactForm() {
             value={formData.company}
             onChange={(e) => setFormData({ ...formData, company: e.target.value })}
             placeholder="Company or Brand Name"
-            className="w-full px-4 py-2.5 rounded-xl bg-brand-background border border-brand-border text-sm text-brand-text placeholder-brand-muted/50 focus:outline-none focus:border-brand-accent transition-colors"
+            className="lw-field"
           />
         </div>
 
@@ -277,7 +277,7 @@ export function ContactForm() {
             id="contact-service"
             value={formData.service}
             onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-            className="w-full px-4 py-2.5 rounded-xl bg-brand-background border border-brand-border text-sm text-brand-text focus:outline-none focus:border-brand-accent transition-colors"
+            className="lw-field"
           >
             {serviceCategories.map((c) => (
               <option key={c.id} value={c.title}>
@@ -311,7 +311,7 @@ export function ContactForm() {
             id="contact-budget"
             value={formData.budget}
             onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-            className="w-full px-4 py-2.5 rounded-xl bg-brand-background border border-brand-border text-sm text-brand-text focus:outline-none focus:border-brand-accent transition-colors"
+            className="lw-field"
           >
             {budgetOptions.map((opt, i) => (
               <option key={i} value={opt}>
@@ -338,7 +338,7 @@ export function ContactForm() {
           required
           aria-invalid={Boolean(errors.projectDetails)}
           aria-describedby={errors.projectDetails ? "contact-details-error" : undefined}
-          className={`w-full px-4 py-2.5 rounded-xl bg-brand-background border text-sm text-brand-text placeholder-brand-muted/50 focus:outline-none transition-colors ${
+          className={`lw-field min-h-32 resize-y ${
             errors.projectDetails
               ? "border-brand-accent focus:border-brand-accent"
               : "border-brand-border focus:border-brand-accent"
@@ -384,7 +384,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-3.5 rounded-lg font-semibold text-brand-background bg-brand-accent hover:bg-brand-accent-hover transition-all text-sm shadow-sm shadow-brand-background/20 inline-flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="lw-button-primary w-full disabled:cursor-not-allowed disabled:opacity-50"
         >
           <span>{isSubmitting ? "Sending inquiry..." : "Send project inquiry"}</span>
           <Send className="w-4 h-4" />

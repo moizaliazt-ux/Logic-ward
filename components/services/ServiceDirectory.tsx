@@ -123,7 +123,7 @@ export function ServiceDirectory() {
   return (
     <div className="space-y-10">
       {/* Search and Category Filter Bar */}
-      <div className="min-w-0 max-w-full overflow-hidden p-6 rounded-2xl bg-brand-card border border-brand-border space-y-5 shadow-sm">
+      <div className="lw-card min-w-0 max-w-full overflow-hidden p-5 sm:p-6 space-y-5">
         <div className="flex flex-col md:flex-row items-center gap-4">
           {/* Accessible Live Search Input */}
           <div className="relative w-full md:flex-1">
@@ -134,7 +134,7 @@ export function ServiceDirectory() {
               placeholder="Search by service, discipline, technology, or workflow..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="min-h-11 w-full rounded-xl border border-brand-border bg-brand-surface py-2.5 pl-10 pr-12 text-sm text-brand-text placeholder-brand-muted transition-colors focus:border-brand-accent focus:outline-none"
+              className="lw-field pl-10 pr-12"
             />
             {searchTerm && (
               <button
@@ -206,7 +206,7 @@ export function ServiceDirectory() {
 
       {/* Services Listing by Category */}
       {filteredCategories.length === 0 ? (
-        <div className="p-12 rounded-2xl bg-brand-card border border-brand-border text-center space-y-4 shadow-sm">
+        <div className="lw-card p-8 sm:p-12 text-center space-y-4">
           <p className="text-base text-brand-text font-semibold">
             No services matching &quot;{searchTerm}&quot; in the selected discipline.
           </p>
@@ -219,7 +219,7 @@ export function ServiceDirectory() {
               setSelectedCategory("all");
               setSelectedSubcategory("all");
             }}
-            className="min-h-11 px-4 py-2 rounded-lg text-xs font-semibold text-brand-background bg-brand-accent hover:bg-brand-accent-hover transition-colors"
+            className="lw-button-primary mx-auto"
           >
             Reset All Filters
           </button>

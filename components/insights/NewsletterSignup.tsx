@@ -11,6 +11,16 @@ export function NewsletterSignup() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i.test(email.trim())) {
+      setStatus("error");
+      setMessage("Enter a valid email address.");
+      return;
+    }
+    if (!consent) {
+      setStatus("error");
+      setMessage("Please confirm your newsletter consent.");
+      return;
+    }
     setStatus("loading");
     setMessage("");
 
@@ -64,21 +74,26 @@ export function NewsletterSignup() {
             id="newsletter-email"
             type="email"
             required
+            aria-invalid={status === "error"}
+            aria-describedby={status === "error" ? "newsletter-status" : undefined}
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             placeholder="you@company.com"
             className="min-h-11 w-full rounded-lg border border-brand-border bg-brand-background px-4 text-sm text-brand-text outline-none focus:border-brand-accent"
           />
-          <label className="flex items-start gap-2 text-xs leading-5 text-brand-secondary">
+          <label htmlFor="newsletter-consent" className="flex items-start gap-2 text-xs leading-5 text-brand-secondary">
             <input
+              id="newsletter-consent"
               type="checkbox"
+              required
+              aria-describedby={status === "error" ? "newsletter-status" : undefined}
               checked={consent}
               onChange={(event) => setConsent(event.target.checked)}
               className="mt-0.5 accent-brand-accent"
             />
             <span>I consent to receiving Logicward newsletter updates.</span>
           </label>
-          {status === "error" && <p role="alert" className="text-xs text-brand-accent">{message}</p>}
+          {status === "error" && <p id="newsletter-status" role="alert" className="text-xs text-brand-accent">{message}</p>}
           <button
             type="submit"
             disabled={status === "loading"}

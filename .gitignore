@@ -62,6 +62,9 @@ build/
 .env.*
 !.env.example
 !api/.env.example
+
+# local QA and review artifacts
+/artifacts/lighthouse/
 /api/data/
 node_modules/
 **/node_modules/

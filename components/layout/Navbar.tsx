@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -29,6 +30,7 @@ import { industriesData } from "@/lib/data/industries";
 import { solutionsData } from "@/lib/data/solutions";
 
 export function Navbar() {
+  const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
   const [solutionsDropdownOpen, setSolutionsDropdownOpen] = useState(false);
@@ -62,6 +64,17 @@ export function Navbar() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setMobileMenuOpen(false);
+      mobileMenuButtonRef.current?.focus();
+    };
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, [mobileMenuOpen]);
 
   const getCategoryIcon = (id: string) => {
     switch (id) {
@@ -115,9 +128,14 @@ export function Navbar() {
             className="flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent rounded-md"
             aria-label={`${siteConfig.name} Home`}
           >
-            <div className="w-8 h-8 rounded-lg bg-brand-accent flex items-center justify-center font-bold text-brand-background font-mono text-xs">
-              LW
-            </div>
+            <Image
+              src="/logicward-mark.svg"
+              alt=""
+              width={32}
+              height={32}
+              priority
+              className="h-8 w-8"
+            />
             <div className="flex items-center gap-1.5">
               <span className="text-base font-semibold tracking-tight text-brand-text group-hover:text-brand-accent transition-colors">
                 {siteConfig.name}
@@ -179,8 +197,8 @@ export function Navbar() {
                       </Link>
                     </div>
 
-                    <div className="grid grid-cols-3 gap-5 max-h-[420px] overflow-y-auto pr-1">
-                      {serviceCategories.map((cat) => (
+                    <div className="grid grid-cols-2 gap-x-8 gap-y-5">
+                      {serviceCategories.slice(0, 8).map((cat) => (
                         <div key={cat.id} className="space-y-1.5">
                           <Link
                             href={`/services/category/${cat.slug}`}
@@ -482,7 +500,7 @@ export function Navbar() {
 
             <Link
               href="/contact"
-              className="text-xs font-semibold text-brand-background bg-brand-accent hover:bg-brand-accent-hover px-4 py-2 rounded-lg transition-all flex items-center gap-1.5 shadow-sm hover:shadow"
+              className="lw-button-primary min-h-10 px-4 text-xs"
             >
               <span>Start a Project</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -498,6 +516,7 @@ export function Navbar() {
               Inquire
             </Link>
             <button
+              ref={mobileMenuButtonRef}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="min-h-11 min-w-11 rounded-lg text-brand-muted transition-colors hover:text-brand-text hover:bg-brand-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
               aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -543,7 +562,7 @@ export function Navbar() {
                 />
               </button>
               <div id="mobile-services" hidden={!mobileServicesOpen} className="pl-4 py-1 space-y-1 border-l border-brand-border ml-3 text-xs text-brand-muted">
-                  {serviceCategories.map((cat) => (
+                  {serviceCategories.slice(0, 8).map((cat) => (
                     <Link
                       key={cat.id}
                       href={`/services/category/${cat.slug}`}

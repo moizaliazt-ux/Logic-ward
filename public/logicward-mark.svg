@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Logicward interlocking LW mark</title>
+  <rect width="64" height="64" rx="14" fill="#19C5D8"/>
+  <path d="M13 15v34h23v-8H22V15H13z" fill="#111318"/>
+  <path d="M24 15h9l7 21 7-21h9l-12 34h-8L24 15z" fill="#111318"/>
+  <path d="M22 41h14v8H22z" fill="#19C5D8" fill-opacity=".18"/>
+</svg>

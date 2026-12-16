@@ -3,11 +3,15 @@ import type { Metadata } from "next";
 import { ServiceDirectory } from "@/components/services/ServiceDirectory";
 import { ConversionCTA } from "@/components/home/ConversionCTA";
 import { Sparkles } from "lucide-react";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Services Directory — Software & Engineering Capabilities",
   description:
     "Explore our complete service portfolio across software, infrastructure, cloud, cybersecurity, managed IT, communications, marketing, SEO, and creative disciplines.",
+  alternates: {
+    canonical: `${siteConfig.url}/services`,
+  },
 };
 
 export default function ServicesPage() {

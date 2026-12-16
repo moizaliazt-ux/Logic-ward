@@ -4,11 +4,15 @@ import { InsightsDirectory } from "@/components/insights/InsightsDirectory";
 import { ConversionCTA } from "@/components/home/ConversionCTA";
 import { Sparkles } from "lucide-react";
 import { NewsletterSignup } from "@/components/insights/NewsletterSignup";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Insights & Technical Perspectives — Software Architecture & AI Scoping",
   description:
     "Engineering essays, strategic decision frameworks, and practical guides on Custom Software, AI Automation, Answer Engine Optimization (AEO), and Next.js performance.",
+  alternates: {
+    canonical: `${siteConfig.url}/insights`,
+  },
 };
 
 export default function InsightsPage() {

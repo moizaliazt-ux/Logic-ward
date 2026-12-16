@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" role="img" aria-labelledby="title desc">
+  <title id="title">Logicward</title>
+  <desc id="desc">Logicward Digital Technologies logo for light backgrounds</desc>
+  <rect width="64" height="64" rx="14" fill="#111318"/>
+  <path d="M13 15v34h23v-8H22V15H13z" fill="#19C5D8"/>
+  <path d="M24 15h9l7 21 7-21h9l-12 34h-8L24 15z" fill="#19C5D8"/>
+  <text x="82" y="38" fill="#111318" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" letter-spacing="-1">Logicward</text>
+  <text x="83" y="55" fill="#8792A2" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="700" letter-spacing="1.8">DIGITAL TECHNOLOGIES</text>
+</svg>

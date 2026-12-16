@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -20,7 +21,7 @@ export function Footer() {
     <footer className="w-full bg-brand-background text-brand-muted border-t border-brand-border">
       {/* Upper Brand / Consultation Bar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
-        <div className="bg-brand-card border border-brand-border rounded-2xl p-8 sm:p-10 mb-16">
+        <div className="lw-card p-8 sm:p-10 mb-16">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 relative z-10">
             <div className="max-w-2xl space-y-3">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-mono uppercase tracking-wider bg-brand-card  text-brand-accent border border-brand-border">
@@ -38,7 +39,7 @@ export function Footer() {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <Link
                 href="/contact"
-                className="px-6 py-3.5 rounded-lg text-sm font-semibold text-brand-background bg-brand-accent hover:bg-brand-accent-hover transition-all text-center shadow-sm shadow-brand-background/20"
+                className="lw-button-primary"
               >
                 {siteConfig.contact.email || siteConfig.contact.phone || whatsAppUrl
                   ? "Start a Project"
@@ -64,9 +65,13 @@ export function Footer() {
           {/* Column 1: Brand Info */}
           <div className="space-y-4 lg:col-span-1">
             <Link href="/" className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-brand-accent flex items-center justify-center font-bold text-brand-background font-mono text-xs">
-                LW
-              </div>
+              <Image
+                src="/logicward-mark.svg"
+                alt=""
+                width={32}
+                height={32}
+                className="h-8 w-8"
+              />
               <span className="text-lg font-bold text-brand-text tracking-tight">
                 {siteConfig.name}
               </span>
@@ -92,7 +97,7 @@ export function Footer() {
               Core Services
             </h3>
             <ul className="space-y-2 text-xs">
-              {serviceCategories.map((cat) => (
+              {serviceCategories.slice(0, 6).map((cat) => (
                 <li key={cat.id}>
                   <Link
                     href={`/services/${cat.featuredSlug}`}

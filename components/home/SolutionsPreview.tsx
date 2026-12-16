@@ -60,7 +60,7 @@ export function SolutionsPreview() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <article className="lg:col-span-5 rounded-2xl border border-brand-border bg-brand-surface p-7 sm:p-9 flex flex-col justify-between gap-8">
+          <article className="lw-card lg:col-span-5 bg-brand-surface p-7 sm:p-9 flex flex-col justify-between gap-8">
             <div className="space-y-6">
               <div className="flex items-center justify-between gap-4">
                 <span className="text-xs font-mono uppercase tracking-wider text-brand-muted">

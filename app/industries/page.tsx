@@ -16,11 +16,15 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { industriesData } from "@/lib/data/industries";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Target Industries & Domain Workflows",
   description:
     "Explore how Logicward engineers domain-specific software systems, workflow automation, and management platforms for ambitious industries worldwide.",
+  alternates: {
+    canonical: `${siteConfig.url}/industries`,
+  },
 };
 
 export default function IndustriesPage() {

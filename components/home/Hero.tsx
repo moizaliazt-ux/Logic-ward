@@ -103,14 +103,14 @@ export function Hero() {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link
               href="/contact"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-accent px-5 text-sm font-semibold text-brand-background transition-colors hover:bg-brand-accent-hover"
+              className="lw-button-primary"
             >
               Start a project
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               href="/work"
-              className="inline-flex min-h-12 items-center justify-center rounded-lg border border-brand-border px-5 text-sm font-semibold text-brand-text transition-colors hover:border-brand-secondary hover:bg-brand-surface"
+              className="lw-button-secondary"
             >
               Explore our work
             </Link>
@@ -146,7 +146,7 @@ export function Hero() {
         </div>
 
         <div className="lg:col-span-5">
-          <div className="overflow-hidden rounded-2xl border border-brand-border bg-brand-surface shadow-md">
+          <div className="lw-card overflow-hidden bg-brand-surface">
             <div className="flex items-center justify-between gap-4 border-b border-brand-border px-5 py-4">
               <div>
                 <p className="text-[11px] font-mono uppercase tracking-[0.12em] text-brand-muted">

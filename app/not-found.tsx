@@ -6,8 +6,8 @@ export default function NotFound() {
   return (
     <div className="min-h-[70vh] flex items-center justify-center px-4 py-20 bg-brand-background">
       <div className="max-w-md w-full text-center space-y-6">
-        <div className="w-16 h-16 mx-auto rounded-xl bg-brand-card border border-brand-border flex items-center justify-center text-brand-text">
-          <Compass className="w-8 h-8 animate-spin" style={{ animationDuration: "12s" }} />
+        <div className="w-16 h-16 mx-auto rounded-xl bg-brand-card border border-brand-border flex items-center justify-center text-brand-text" aria-hidden="true">
+          <Compass className="w-8 h-8" />
         </div>
 
         <div className="space-y-2">

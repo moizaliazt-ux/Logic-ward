@@ -51,7 +51,7 @@ export function ServiceCategoriesGrid() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div className="max-w-2xl space-y-3">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-mono font-semibold uppercase tracking-wider bg-brand-card text-brand-accent border border-brand-border">
+            <div className="lw-eyebrow">
               <Sparkles className="w-3.5 h-3.5 text-brand-accent" />
               CAPABILITY SPECTRUM
             </div>
@@ -59,7 +59,7 @@ export function ServiceCategoriesGrid() {
               Comprehensive Technology Capabilities
             </h2>
             <p className="text-sm sm:text-base text-brand-secondary leading-relaxed">
-              Explore services across 14 capability disciplines, from software and infrastructure to growth, security, and creative delivery.
+              Explore services across {serviceCategories.length} capability disciplines, from software and infrastructure to growth, security, and creative delivery.
             </p>
           </div>
 
@@ -110,7 +110,7 @@ export function ServiceCategoriesGrid() {
         {/* Category Detail Showcase */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Category Overview Card */}
-          <div className="lg:col-span-5 bg-brand-card rounded-2xl border border-brand-border p-7 sm:p-8 space-y-6 shadow-sm">
+          <div className="lw-card lg:col-span-5 p-7 sm:p-8 space-y-6">
             <ServiceCategoryImage
               categoryId={selectedCategory.id}
               className="aspect-video w-full rounded-xl border border-brand-border"
